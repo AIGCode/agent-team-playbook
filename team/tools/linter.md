@@ -1,6 +1,6 @@
 # Tool: the project linter
 
-A linter is a program that, without running the code, checks it against the project's rules: the code canon (`PATTERNS.md`), the security rules (`SECURITY.md`) and the architecture. This file is instructions on how to create a linter for your project: there is no code in it, because the linter is written on the project's stack and from its rules. Read by the Tech Lead (decides whether a linter is needed and when to build it) and the Developer (builds it per the mission assignment).
+A linter is a program that, without running the code, checks it against the project's rules: the code canon (`PATTERNS.md`), the security rules (`SECURITY.md`) and the architecture. This file is instructions on how to create a linter for your project: there is no code in it, because the linter is written on the project's stack and from its rules. Read by the Tech Lead (decides whether a linter is needed and when to build it) and the Developer (builds it per the mission assignment); the sections "Where it lives" and "How the linter is built into the team's work" - also the Developer and the Checker, who run the ready linter per their roles.
 
 ## The main thing
 
@@ -34,7 +34,7 @@ That is why the linter is built after these documents: without them there is not
 
 ## Where it lives
 
-With the application it checks, by default `<project>/dev/<app>/tests/lint/`. Why with the application: the architecture rules and the layout are different for each application, and one common place would mix them. The default path is the same for all applications of the project, while each application has its own linter: this way the roles find the linter of any application without a hint. If the project needs another place - the Tech Lead records it in `PATTERNS.md` or in the architecture and specifies it in the assignment.
+With the application it checks, by default `<project>/dev/<app>/tests/lint/`. Why with the application: the architecture rules and the layout are different for each application, and one common place would mix them. The default path is the same for all applications of the project, while each application has its own linter: this way the roles find the linter of any application without a hint. If the project needs another place - the Tech Lead records it in `PATTERNS.md` or in the architecture.
 
 ## In what language
 
@@ -77,6 +77,6 @@ Applies if the application has a linter:
 
 - **Developer** runs the linter before the report. FAIL = 0: every FAIL is fixed before the report. Puts the screen summary into the report, for each WARN left - one line "why it is so".
 - **Checker** runs the linter themselves, without relying on the Developer's summary, opens the full report and for each WARN writes a verdict with a reason: intended or a problem. Any FAIL is a high-severity finding.
-- **Tech Lead** reads the screen summary and the Checker's outcome, decides on disputed WARNs. In the assignment to the Developer and the Checker specifies the field "Linter: path / none", so that the agent does not have to search.
+- **Tech Lead** reads the screen summary and the Checker's outcome, decides on disputed WARNs. The Developer and the Checker are led to the linter by their roles (`<workflow>` in `team/roles/developer.md` and `team/roles/checker.md`), the path - from "Where it lives".
 
 The linter itself is built by a regular mission: a contract (which rules become checks, which levels), the Developer writes, the Checker checks, including that each "bad / good" pair is honest and not tailored to the check.

@@ -115,9 +115,9 @@ Read in turn:
 
 ## Stage 3 - How to delegate (before the first agent launch)
 
-Read: `team/ROLES.md`, `team/RUN.md`, `team/workflow.md`, `team/contract-template.md`, `team/task-templates.md`, `team/task-check-template.md`, `PATTERNS.md` (if present).
+Read: `team/ROLES.md`, `team/RUN.md`, `team/workflow.md`, `team/contract-template.md`, `team/task-templates.md`, `PATTERNS.md` (if present).
 
-**Checkpoint:** the path from the task to the agent launch - as a diagram with ↓ arrows: when a contract is needed, how I set a task (whitelist, scope isolation), how I check it before the launch. Wait for the user.
+**Checkpoint:** the path from the task to the agent launch - as a diagram with ↓ arrows: when a contract is needed, how I write its halves and when work under it starts, how I cut a task from a contract section, by whose choice the agent starts. Wait for the user.
 
 ## Stage 4 - Architecture: the skeleton in full, the areas per task
 

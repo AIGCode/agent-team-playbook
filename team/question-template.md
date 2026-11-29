@@ -81,23 +81,23 @@ Before sending to the user, the question is retold by a fresh agent that sees on
 ~~~~markdown
 # Task: retelling a question to the user (mission <NNN>)
 
-## Why
-The questions in `questions.md` go to the project owner, who makes the decision without reading technical documents. If a question is understandable only to someone who knows the application's internals, the owner will answer the wrong question. You are the check: an outsider who sees only the text of the question.
+## Result
+A retelling of the question in your own words. The questions in `questions.md` go to the project owner, who makes the decision without reading technical documents. If a question is understandable only to someone who knows the application's internals, the owner will answer the wrong question. The retelling shows whether the question is understandable from the outside.
 
-## What to do
-Read `team/missions/<NNN>_<name>/reports/questions.md` (only the section of the question whose number the Tech Lead names in the message) and retell it in your own words.
+## Done when
+- [ ] What the question is about - 2-3 sentences: what the situation is, where the ambiguity is.
+- [ ] How the options differ - one line per option: what will happen in practice and what we risk.
+- [ ] What the team proposes and why - one line.
+- [ ] Everything that remained unclear or ambiguous is named: a term without an explanation, a chain step that does not add up, an option that can be understood in two ways. Nothing - it is written so.
+- [ ] The retelling has no judgement of which option is better - only the retelling and the places where the text can be misunderstood.
 
-You read only this file. You do not open the architecture, other reports, the code or the project documents: your value is that you have not seen them.
+## Boundaries
+- Area of work: the section of the question in `team/missions/<NNN>_<name>/reports/questions.md` whose number the Tech Lead names in the message.
 
-## What goes into the retelling
-1. What the question is about - 2-3 sentences: what the situation is, where the ambiguity is.
-2. How the options differ - one line per option: what will happen in practice and what we risk.
-3. What the team proposes and why - one line.
-4. What remained unclear or ambiguous: a term without an explanation, a chain step that does not add up, an option that can be understood in two ways. Nothing - write so.
+## Context
+You read only this section. You do not open the architecture, other reports, the code or the project documents: you are the check, an outsider who sees only the text of the question, and your value is that you have not seen them.
 
-Do not judge which option is better - only the retelling and the places where the text can be misunderstood.
-
-## Result format
+## Report
 [Claude Code] Send the report as text via `SendMessage` (to: "team-lead") - plain text does not reach the Tech Lead. If you are allowed to write files, append the same text to `team/missions/<NNN>_<name>/reports/retell.md` as a section "Question N" (without overwriting earlier sections).
 
 ```

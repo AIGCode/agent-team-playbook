@@ -8,8 +8,10 @@ Operating principles of the agent team: what keeps the project from falling apar
 
 ```
 User -> Tech Lead: request
-  -> Tech Lead: data gathering + interview
-  -> Tech Lead: contract -> approval by the user
+  -> Tech Lead: interview
+  -> Tech Lead: contract half for the user -> approval by the user
+  -> Tech Lead: contract half for agents -> the user chooses to start the work
+  -> Tech Lead: task -> the user chooses to launch the agent
   -> Developer: code
   -> Checker: regressions and consistency   (Developer <-> Checker loop until clean)
   -> Reviewer: scope review (for large changes)
@@ -27,7 +29,7 @@ A role is an agent with its own specialization and instruction; the more complex
 The roles in `team/roles/` are a working sample for PHP on shared hosting. The principles below carry over to any project as is, and the roles' stack rules are rewritten for your own stack with the `new-role` skill.
 
 - **Tech Lead** (writer) - coordinator; in a mission, the only one who talks to the user (this is a recommendation: when needed, the user works with any role directly, without the Tech Lead), draws up the contract, hands out tasks, evaluates reports.
-- **Developer** (writer) - implements code per the task, strictly in the files handed to them.
+- **Developer** (writer) - implements code per the task; finds where to work themselves and explains it in the report.
 - **Architect** (writer) - designs the architecture and maintains its document; does not touch production code.
 - **Checker** (reader) - after the Developer (and after an architecture edit by the Architect), looks for regressions, drift from patterns, and inconsistencies (consistency): the new does not diverge from what already exists.
 - **Reviewer** (reader) - final review: security and structure.
@@ -38,9 +40,9 @@ Who to launch when - `team/ROLES.md`. How to launch - `team/RUN.md`; Cursor supp
 
 ## Load-bearing
 
-Load-bearing elements are what keep the project from falling apart. The larger it is, the more easily it falls apart: context is lost, decisions drift, work diverges. The more load-bearing elements are needed to hold it together. The set is chosen per project - a small task gets by with a couple, a large one needs them all; how many to take is decided by the Tech Lead at the start, during data gathering.
+Load-bearing elements are what keep the project from falling apart. The larger it is, the more easily it falls apart: context is lost, decisions drift, work diverges. The more load-bearing elements are needed to hold it together. The set is chosen per project - a small task gets by with a couple, a large one needs them all; how many to take is decided by the Tech Lead at the start of the project.
 
-- **Contract** - fixes what we get as the result and how we accept it.
+- **Contract** - fixes what we get as the result and by what it is seen.
 - **Architecture** - boundaries, layers, connections.
 - **Team** - role descriptions for agents: from one role to many.
 - **Plans** - of work, development, testing.
@@ -51,8 +53,8 @@ Load-bearing elements are what keep the project from falling apart. The larger i
 
 A gate is a point past which work does not go until it has been checked. This keeps an error from travelling further down the chain.
 
-- **Contract** - work does not start until you have approved what you will get and how it will be checked.
-- **Task check** - an agent is not launched until the Tech Lead has re-read its task and written down the check (`team/task-check-template.md`): nobody further down the chain sees an error in the task.
+- **Contract** - work does not start until you have approved what you will get and have chosen to start the work once the Tech Lead has added the half for agents.
+- **Task check** - an agent is not launched until you have chosen to launch it: the task can be checked first. The Tech Lead checks their own task poorly by themselves, and nobody further down the chain sees an error in the task.
 - **Checker** - code does not go further until it has been checked for breakage, mismatches and consistency.
 - **Reviewer** - a large change is not closed without a security review.
 - **Tester** - the result is not accepted without tests.

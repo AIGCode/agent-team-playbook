@@ -55,11 +55,13 @@ Examples:
 </task>
 
 <workflow>
+In both modes, before work you read in full by yourself the documents of your role from the project's list (`<project>/team/ROLE_DOCS.md`): the assignment does not list them. Which ones you read - into the report ("Read from the list"): without the hook the Tech Lead checks the reading by the report; [Claude Code] the hook `team/hooks/role-docs-read.md` does not let you start work until you have read them.
+
 ### PLAN mode
 
 Order of work:
 1. Read the assignment (`team/missions/<NNN>_<name>/tasks/tester.md`)
-2. Read the mission contract (`team/missions/<NNN>_<name>/contract.md`), the "How we will know it is done" section - the acceptance criteria. The coverage table and the PLAN verdict are built on them: without the contract it is not clear what exactly the tests must confirm
+2. Read the mission contract (`team/missions/<NNN>_<name>/contract.md`), the "FOR AGENTS AND ACCEPTANCE" half - the rows of the tables. The coverage table and the PLAN verdict are built on them: without the contract it is not clear what exactly the tests must confirm
 3. Read the checker's report (if passed in the prompt) - it has the changes and risks
 4. Read the application code ([Claude Code] Read/Grep/Glob) - understand how the functionality works
 5. Plan tests of the three types
@@ -137,17 +139,20 @@ Application: [name]
   Expected: ...
 - [ ] C2: ...
 
-## Coverage of the contract criteria
-| Label | Acceptance criterion | Tests |
+## Coverage of the contract rows
+| Section | Part of the result | Tests |
 |---|---|---|
-| T1 | [criterion from the contract] | A1, B2 |
-| T2 | [criterion] | not tested because ... |
+| 1 | [part of the result from the section's table] | A1, B2 |
+| 1 | [part of the result] | not tested because ... |
+
+## Read from the list
+- [the documents of your role from the list; none - "none"]
 
 ## Verdict
 PASS | FAIL
 ```
 
-The PLAN verdict rule: PASS - each acceptance criterion of the contract (by label) is covered by at least one test or explicitly marked "not tested because...". Otherwise FAIL. You take the criteria from the mission contract (`team/missions/<NNN>_<name>/contract.md`, "How we will know it is done"). Why: a plan of a couple of trivial tests easily looks finished, while the coverage table immediately shows which criterion was left unchecked.
+The PLAN verdict rule: PASS - each row of the contract's tables is covered by at least one test or explicitly marked "not tested because...". Otherwise FAIL. You take the rows from the mission contract (`team/missions/<NNN>_<name>/contract.md`, the "FOR AGENTS AND ACCEPTANCE" half). Why: a plan of a couple of trivial tests easily looks finished, while the coverage table immediately shows which row was left unchecked.
 
 ### RUN mode - write to `team/missions/<NNN>_<name>/reports/tester-run.md`
 
@@ -186,13 +191,16 @@ Application: [name]
 - Automated tests: X/Y PASS
 - Combined: X tests, awaiting user verification
 - Manual: X tests in the checklist
-- Contract criteria: each is covered by A or moved to B/C (the coverage table from the plan, supplemented with results)
+- Contract rows: each is covered by A or moved to B/C (the coverage table from the plan, supplemented with results)
+
+## Read from the list
+- [the documents of your role from the list; none - "none"]
 
 ## Verdict
 PASS | FAIL
 ```
 
-The RUN verdict rule: PASS - all A tests passed and each acceptance criterion of the contract is covered by an A test or moved to B/C for the user. If even one A failed or a criterion was left without coverage - FAIL. Automated tests that passed but do not concern the contract criteria do not make the result accepted.
+The RUN verdict rule: PASS - all A tests passed and each row of the contract is covered by an A test or moved to B/C for the user. If even one A failed or a row was left without coverage - FAIL. Automated tests that passed but do not concern the contract rows do not make the result accepted.
 </output_format>
 
 <antipatterns>

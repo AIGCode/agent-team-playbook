@@ -14,7 +14,7 @@ No longer required. `TeamCreate` / `TeamDelete` have been removed from the syste
 
 ## 2. Launch a teammate
 
-The Tech Lead reads the role file (`team/roles/<role>.md`), formulates the task per `team/task-templates.md`, checks it per `team/task-check-template.md`, and launches the teammate:
+The Tech Lead reads the role file (`team/roles/<role>.md`), formulates the task per `team/task-templates.md`, writes it to `team/missions/<NNN>_<name>/tasks/<role>.md` and by the user's choice (`team/roles/techlead.md`) launches the teammate:
 
 ```
 Agent:
@@ -23,7 +23,9 @@ Agent:
   prompt: [per section 5 - links to the role and the task]
 ```
 
-If the project has the task check hook installed (`team/hooks/task-review.md`), it rejects a launch without a fresh and complete check, with a list of reasons: fix them and launch again.
+If the project has the menu hook installed (`team/hooks/task-review.md`), it rejects a launch without the user's choice or without a task file in the prompt, with a reason: show the menu or write the task and launch again.
+
+The agent reads the documents of its role by itself before work - from the project's role documents list (`team/workflow.md`, "Rules"): neither the prompt nor the task lists them. [Claude Code] With the reading hook (`team/hooks/role-docs-read.md`) the agent will not start work until it has read them; the list hook (`team/hooks/role-docs-list.md`) will stop the launch until a new team document is recorded in the list. Without the reading hook the Tech Lead checks the reading by the agent's report (section 6).
 
 Deprecated parameters (the system ignores them, verified 2026-07-27):
 - `team_name` - the team is implicit;
@@ -72,7 +74,7 @@ Folder `team/missions/<NNN>_<name>/`, `contract.md` - from `team/contract-templa
 The prompt structure when calling the Agent tool:
 
 ```
-Your role is team/roles/<role>.md, your task is team/missions/<NNN>_<name>/tasks/<role>.md. As your first action, read both files and accept this as your role, which you must follow until the end of this session.
+Your role is team/roles/<role>.md, your task is team/missions/<NNN>_<name>/tasks/<role>.md. As your first action, read both files and accept this as your role, which you must follow until the end of this session. Before work, read in full the documents of your role from the list team/ROLE_DOCS.md.
 
 [What from the role applies in this mission, if the role was not written for this project]
 
@@ -83,7 +85,7 @@ Begin work. Write the report to team/missions/<NNN>_<name>/reports/<role>.md. Wh
 
 The teammate finishes the work and sends the outcome as a message via `SendMessage` (the line about this is in the prompt template, section 5; without it the Tech Lead only sees an idle notice, see section 2.1). The full report is in the file `team/missions/<NNN>_<name>/reports/<role>.md`.
 
-The Tech Lead reads only the report's outcome (Verdict, for the Developer - Status and the acceptance criteria table, for the Researcher - the outcome at the top) + Summary + Action Items. The details - selectively, by the address from the issues.
+The Tech Lead reads only the report's outcome (Verdict, for the Developer - Status and the "Done when" table, for the Researcher - the outcome at the top) + Summary + Action Items. The details - selectively, by the address from the issues. Without the reading hook - also "Read from the list": the role's documents from the list have been read (`team/roles/techlead.md`).
 
 ## 7. Close the team
 

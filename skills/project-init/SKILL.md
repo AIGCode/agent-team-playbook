@@ -290,9 +290,11 @@ team/
   contract-template.md, task-templates.md, question-template.md, deploy-template.md, report-evaluation.md
   architecture-canon.md - the architecture canon: how to write and edit the architecture
   security-template.md, security-example.md - a template and a PHP example for the project's SECURITY.md
-  task-check-template.md - the task check before launching an agent
+  contract-example.md - a filled-in example of a contract per contract-template.md
   onboarding-template.md - onboarding a new chat in stages instead of compact
-  hooks/           - Claude Code hooks: instructions and scripts (scripts/); installed in the project with the user's consent
+  role-docs-template.md - the blank form of the role documents list
+  ROLE_DOCS.md     - the role documents list: what the agent of each role reads in full before work; set up in every project from the blank form
+  hooks/           - Claude Code hooks: instructions, scripts (scripts/) and menu texts (skills/); installed in the project with the user's consent
   roles/
     <role>.md      - a role instruction (one role = one file)
   missions/

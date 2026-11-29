@@ -56,7 +56,7 @@ Copy both scripts from `team/hooks/scripts/` into `<project>/.claude/hooks/` and
 
 ### `task-review.md`
 
-Copy both scripts from `team/hooks/scripts/` into `<project>/.claude/hooks/` and add to `<project>/.claude/settings.json`:
+Copy from `team/hooks/scripts/` into `<project>/.claude/hooks/` the scripts `task_review_reminder.sh`, `task_menu_choice.sh`, `task_review_gate.sh` and their shared part `task_menu_hooks.js`, `task_menu.js`. Copy the skill folders from `team/hooks/skills/` into `<project>/.claude/skills/`: the hook reads the menu texts from the `skills` folder next to the folder of its scripts. Add to `<project>/.claude/settings.json`:
 
 ```json
 {
@@ -67,6 +67,12 @@ Copy both scripts from `team/hooks/scripts/` into `<project>/.claude/hooks/` and
         "hooks": [
           { "type": "command", "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/task_review_reminder.sh\"" }
         ]
+      },
+      {
+        "matcher": "AskUserQuestion",
+        "hooks": [
+          { "type": "command", "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/task_menu_choice.sh\"" }
+        ]
       }
     ],
     "PreToolUse": [
@@ -74,6 +80,51 @@ Copy both scripts from `team/hooks/scripts/` into `<project>/.claude/hooks/` and
         "matcher": "Agent|SendMessage",
         "hooks": [
           { "type": "command", "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/task_review_gate.sh\"" }
+        ]
+      }
+    ]
+  }
+}
+```
+
+### `role-docs-read.md`
+
+Copy from `team/hooks/scripts/` into `<project>/.claude/hooks/` the script `agent_base_docs_gate.sh` and the shared part of the list hooks `role_docs.js`, `role_docs_disk.js` (if the list hook is already installed, the shared part is already in place). Add to `<project>/.claude/settings.json` - an entry without `matcher`, the hook fires on any tool:
+
+```json
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "hooks": [
+          { "type": "command", "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/agent_base_docs_gate.sh\"" }
+        ]
+      }
+    ]
+  }
+}
+```
+
+### `role-docs-list.md`
+
+Copy from `team/hooks/scripts/` into `<project>/.claude/hooks/` the scripts `role_docs_reminder.sh`, `role_docs_gate.sh` and the shared part `role_docs.js`, `role_docs_disk.js` (if the reading hook is already installed, the shared part is already in place). Add to `<project>/.claude/settings.json`:
+
+```json
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          { "type": "command", "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/role_docs_reminder.sh\"" }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Agent|SendMessage",
+        "hooks": [
+          { "type": "command", "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/role_docs_gate.sh\"" }
         ]
       }
     ]

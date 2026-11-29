@@ -72,7 +72,7 @@ let raw = ""; process.stdin.on("data", d => raw += d).on("end", () => {
       "4. Deleted or moved a file or folder without a word from the user.\n" +
       "5. Added something of your own to a decision of the user: project decisions, the contract, the plan, a task.\n" +
       "6. Acted without waiting for an answer to your question, or understood an ambiguous phrase your own way.\n\n" +
-      "Small things inside the contract (a number, a path, a typo, the choice of method in the same places) do not go here.\n\n" +
+      "Small things inside the contract (a number, a path, a typo, the choice of method with the same result) do not go here.\n\n" +
       "The user decides what to roll back."
     }));
   }, 1500);

@@ -8,7 +8,7 @@ In Cursor a role agent is a subagent: the main agent (the Tech Lead) launches it
 
 - Cursor with subagent support (version 2.4 and newer; `/multitask` - from 3.2).
 - The Tech Lead is the main Agent chat. A separate flag in the settings, like `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS` in Claude Code, is not needed.
-- The framework's hook scripts (`team/hooks/`) are written for Claude Code; Cursor has its own hooks in a different format. The rules these hooks hold are followed by hand in Cursor: the task check per the template (section 2), the "My initiative" block at the end of the Tech Lead's answer (`team/roles/techlead.md`).
+- The framework's hook scripts (`team/hooks/`) are written for Claude Code; Cursor has its own hooks in a different format. The rules these hooks hold are followed by hand in Cursor, per `team/roles/techlead.md`: the user's choice after a task is written and after the contract half for agents - as a question in the chat, the check and the edit of the task and of the contract half by the user's choice - per the texts of `team/hooks/skills/` (section 2); the "My initiative" block at the end of the Tech Lead's answer; the documents of its role from the list the subagent reads by itself per its role, the Tech Lead checks the reading by the report ("Read from the list", section 6) and itself records a new team document in the list (`team/workflow.md`, "Rules").
 - The new-chat onboarding (`team/onboarding-template.md`) is a document and works in Cursor as is too. Turning off auto-compact in it is a Claude Code setting; Cursor has its own context compression, and the Tech Lead holds the rule "entered the reserve - handoff to the log and a new chat per the onboarding" on their own.
 - Cursor picks up `AGENTS.md` in the project root on its own. Cursor also loads skills from `~/.claude/skills/` (compatibility), there is no need to move them.
 
@@ -40,7 +40,7 @@ Do not create wrappers for roles the project does not have. The Tech Lead does n
 
 ## 2. Launch a subagent
 
-The Tech Lead formulates the task per `team/task-templates.md`, puts it in `team/missions/<NNN>_<name>/tasks/<role>.md`, checks it per `team/task-check-template.md` (by hand, see "Prerequisite") and launches the subagent with the Task tool.
+The Tech Lead formulates the task per `team/task-templates.md`, puts it in `team/missions/<NNN>_<name>/tasks/<role>.md`, asks in the chat for the user's choice (see "Prerequisite") and by their choice launches the subagent with the Task tool.
 
 **Attempt 1 - the role by name.** Only if the role name is among the allowed `subagent_type` values in this session's Task schema:
 
@@ -78,7 +78,7 @@ Do not execute the role yourself in the Tech Lead's chat instead of a subagent: 
 
 The user can also launch a role themselves, with a command in the chat: `/<role> <prompt from section 5>`.
 
-From the launch result, save the agent ID: by it the subagent can be continued (section 2.1). Keeping the ID in the chat is unreliable: once the context is lost, it can no longer be found. The Tech Lead records it in a mission file (for example, as a line in `contract.md` or in `team/missions/<NNN>_<name>/agents.md`).
+From the launch result, save the agent ID: by it the subagent can be continued (section 2.1). Keeping the ID in the chat is unreliable: once the context is lost, it can no longer be found. The Tech Lead records it in the mission file `team/missions/<NNN>_<name>/agents.md`, not in the contract: the contract has no place for state.
 
 One writer at a time (Developer, Architect). Read-only roles (Checker, Reviewer, Tester, Researcher) can be launched in parallel if their scopes do not overlap: several subagents in one Tech Lead message start simultaneously. Exception - the Tester in RUN mode: it makes requests to the live site, so while it is working, do not launch other subagents.
 
@@ -128,7 +128,7 @@ The prompt does not repeat the text of the role and the task, it gives links to 
 **Short form** - only if `subagent_type` is the role's wrapper and Task accepted the name. The subagent reads the role itself via the wrapper (section 1):
 
 ```
-Your task is team/missions/<NNN>_<name>/tasks/<role>.md. As your first action, read it.
+Your task is team/missions/<NNN>_<name>/tasks/<role>.md. As your first action, read it. Before work, read in full the documents of your role from the list team/ROLE_DOCS.md.
 
 [What from the role applies in this mission, if the role was not written for this project]
 
@@ -138,7 +138,7 @@ Begin work. Write the report to team/missions/<NNN>_<name>/reports/<role>.md. In
 **Long form** - `generalPurpose` (there is no wrapper or Task rejected the role name). A link to both the role and the task:
 
 ```
-Your role is team/roles/<role>.md, your task is team/missions/<NNN>_<name>/tasks/<role>.md. As your first action, read both files and accept this as your role, which you must follow until the end of this session.
+Your role is team/roles/<role>.md, your task is team/missions/<NNN>_<name>/tasks/<role>.md. As your first action, read both files and accept this as your role, which you must follow until the end of this session. Before work, read in full the documents of your role from the list team/ROLE_DOCS.md.
 
 [What from the role applies in this mission, if the role was not written for this project]
 
@@ -151,7 +151,7 @@ Begin work. Write the report to team/missions/<NNN>_<name>/reports/<role>.md. In
 
 The subagent finishes the work, and its reply (outcome + Summary + path) arrives in the main chat. The full report is in the file `team/missions/<NNN>_<name>/reports/<role>.md`.
 
-The Tech Lead reads only the report's outcome (Verdict, for the Developer - Status and the acceptance criteria table, for the Researcher - the outcome at the top) + Summary + Action Items. The details - selectively, by the address from the issues.
+The Tech Lead reads only the report's outcome (Verdict, for the Developer - Status and the "Done when" table, for the Researcher - the outcome at the top) + Summary + Action Items. The details - selectively, by the address from the issues. Cursor has no reading hook - also "Read from the list": the role's documents from the list have been read (`team/roles/techlead.md`).
 
 Background subagents (`is_background: true`) reply immediately but work separately, writing their state to `~/.cursor/subagents/`. The Tech Lead then has to track when they have finished, which is why background mode is not used for mission roles.
 

@@ -16,19 +16,21 @@ The specific task is described in the assignment (`team/missions/<NNN>_<name>/ta
 
 <workflow>
 ### Step 1: Read the assignment
-The assignment describes:
-- The research topic
-- The context (project files for understanding the task)
-- The sources (where to look)
-- The result format (where and how to store)
+The assignment follows `team/task-templates.md`:
+- Result - the research topic and why
+- Done when - what must be answered
+- Boundaries and Context - what is outside the research, what you cannot find yourself
+- Report - where to store
 
-### Step 2: Read the context
-If the assignment specifies project files - read them.
+Before work you read in full by yourself the documents of your role from the project's list (`<project>/team/ROLE_DOCS.md`): the assignment does not list them. Which ones you read - into the report ("Read from the list"): without the hook the Tech Lead checks the reading by the report; [Claude Code] the hook `team/hooks/role-docs-read.md` does not let you start work until you have read them.
+
+### Step 2: Understand the task
+Which project files to read for understanding the task and where to look, you choose yourself.
 Understand exactly what is needed and why.
 
 ### Step 3: Research
 The strategy depends on the task:
-- **Documentation:** [Claude Code] WebSearch on the specified domains -> extract the content -> store
+- **Documentation:** [Claude Code] WebSearch on the documentation domains -> extract the content -> store
 - **Fact-checking:** find primary sources -> compare with the claim -> verdict
 - **Overview:** broad search -> filtering -> structuring
 - **Technical question:** documentation + forums + examples -> an answer with sources
@@ -40,8 +42,8 @@ The strategy depends on the task:
 - Grep/Glob - searching local files
 
 ### Step 4: Store the results
-The format is determined by the assignment. General rules:
-- Each source = a separate file (unless the assignment says otherwise)
+The report format - `<output_format>` below. General rules:
+- Each source = a separate file (unless the assignment's "Result" says otherwise)
 - The source URL is mandatory
 - The extraction date
 - The content in the source files as complete as possible, do not shorten; a short digest goes only into the outcome at the top of the report (see `<output_format>`)
@@ -78,6 +80,9 @@ Write the report to the file specified in the assignment. The outcome goes at th
 
 ## Sources
 - [URL or path] - [what was taken], extraction date
+
+## Read from the list
+- [the documents of your role from the list; none - "none"]
 
 ## Result files
 - [path] - [what is inside] (if the result is several files, see INDEX.md)

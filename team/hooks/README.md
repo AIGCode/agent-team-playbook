@@ -1,8 +1,8 @@
 # Team hooks
 
-[Claude Code] A hook is a command that Claude Code runs on its own on a session event: before or after a tool call, when an answer stops, at the start of a session. A hook can add text to the Tech Lead's context (a reminder) or forbid a call (a gate). A rule in a role rests on discipline and is forgotten by the middle of a long session, while a hook fires every time.
+[Claude Code] A hook is a command that Claude Code runs on its own on a session event: before or after a tool call, when an answer stops, at the start of a session. A hook can add text to the context of the Tech Lead or an agent (a reminder) or forbid a call (a gate). A rule in a role rests on discipline and is forgotten by the middle of a long session, while a hook fires every time.
 
-This file is about how hooks are organized in the framework. Each hook is a separate file in this folder: what it does, what error it catches, what it costs, who should install it, how to install it. The hook scripts are in `scripts/`. Read by the Tech Lead: decides which hooks to propose to the user and installs them after the user agrees.
+This file is about how hooks are organized in the framework. Each hook is a separate file in this folder: what it does, what error it catches, what it costs, who should install it, how to install it. The hook scripts are in `scripts/`, the skills with the texts that the hook passes to the Tech Lead are in `skills/`. Read by the Tech Lead: decides which hooks to propose to the user and installs them after the user agrees.
 
 ## The main thing
 
@@ -31,5 +31,7 @@ Installation in Claude Code - `team/SETTINGS_CLAUDE_CODE.md`, "Hooks".
 
 | File | What it holds |
 |---|---|
-| `team/hooks/task-review.md` | The task check before launching an agent (`team/task-check-template.md`) |
+| `team/hooks/task-review.md` | The user's choice before an agent launch and before the start of work by the contract (`team/roles/techlead.md`): a menu after a task is written and after the half of the contract for agents, a gate on a launch without a choice and without a task file |
 | `team/hooks/initiative.md` | The "My initiative" block at the end of the Tech Lead's answer (`team/roles/techlead.md`) |
+| `team/hooks/role-docs-read.md` | Reading the documents of one's role from the list before work (`team/workflow.md`, "Rules"): the agent does not start work until it has read them |
+| `team/hooks/role-docs-list.md` | A complete list of role documents (`team/role-docs-template.md`): an agent launch stops until a new team document is recorded in the list |

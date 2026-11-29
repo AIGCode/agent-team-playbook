@@ -8,8 +8,10 @@ Arbeitsprinzipien des Agenten-Teams: was das Projekt vor dem Zerfall bewahrt, wi
 
 ```
 Nutzer -> Tech Lead: Anfrage
-  -> Tech Lead: Datensammlung + Befragung
-  -> Tech Lead: Vertrag -> Freigabe durch den Nutzer
+  -> Tech Lead: Befragung
+  -> Tech Lead: Hälfte des Vertrags für den Nutzer -> Freigabe durch den Nutzer
+  -> Tech Lead: Hälfte des Vertrags für die Agenten -> der Nutzer wählt den Beginn der Arbeit
+  -> Tech Lead: Aufgabe -> der Nutzer wählt den Start des Agenten
   -> Developer: Code
   -> Checker: Regressionen und Konsistenz   (Schleife Developer <-> Checker, bis alles sauber ist)
   -> Reviewer: Scope-Review (bei großen Änderungen)
@@ -27,7 +29,7 @@ Eine Rolle ist ein Agent mit eigener Spezialisierung und Anweisung; je komplexer
 Die Rollen in `team/roles/` sind ein funktionierendes Muster für PHP auf Shared Hosting. Die Prinzipien unten lassen sich unverändert auf jedes Projekt übertragen, und die Stack-Regeln der Rollen werden mit dem Skill `new-role` für Ihren eigenen Stack umgeschrieben.
 
 - **Tech Lead** (schreibend) - Koordinator; in einer Mission der Einzige, der mit dem Nutzer spricht (das ist eine Empfehlung: Bei Bedarf arbeitet der Nutzer direkt mit jeder Rolle, ohne den Tech Lead), erstellt den Vertrag, verteilt Aufgaben, bewertet Berichte.
-- **Developer** (schreibend) - setzt Code gemäß der Aufgabe um, strikt in den ihm übergebenen Dateien.
+- **Developer** (schreibend) - setzt Code gemäß der Aufgabe um; wo er es umsetzt, findet er selbst heraus und erklärt es im Bericht.
 - **Architect** (schreibend) - entwirft die Architektur und pflegt ihr Dokument; fasst Produktionscode nicht an.
 - **Checker** (lesend) - sucht nach dem Developer (und nach einer Architekturänderung durch den Architect) nach Regressionen, Abweichungen von Patterns und Unstimmigkeiten (Konsistenz): Das Neue weicht nicht von dem ab, was bereits existiert.
 - **Reviewer** (lesend) - abschließendes Review: Sicherheit und Struktur.
@@ -38,9 +40,9 @@ Wen wann starten - `team/ROLES.md`. Wie starten - `team/RUN.md`; Unterstützung 
 
 ## Tragende Elemente
 
-Tragende Elemente sind das, was das Projekt vor dem Zerfall bewahrt. Je größer es ist, desto leichter zerfällt es: Kontext geht verloren, Entscheidungen verschwimmen, die Arbeit läuft auseinander. Desto mehr tragende Elemente braucht es, um es zusammenzuhalten. Die Auswahl wird pro Projekt getroffen - einer kleinen Aufgabe reichen ein paar, eine große braucht alle; wie viele genommen werden, entscheidet der Tech Lead zu Beginn, bei der Datensammlung.
+Tragende Elemente sind das, was das Projekt vor dem Zerfall bewahrt. Je größer es ist, desto leichter zerfällt es: Kontext geht verloren, Entscheidungen verschwimmen, die Arbeit läuft auseinander. Desto mehr tragende Elemente braucht es, um es zusammenzuhalten. Die Auswahl wird pro Projekt getroffen - einer kleinen Aufgabe reichen ein paar, eine große braucht alle; wie viele genommen werden, entscheidet der Tech Lead zu Beginn des Projekts.
 
-- **Vertrag** - legt fest, was wir als Ergebnis bekommen und wie wir es abnehmen.
+- **Vertrag** - legt fest, was wir als Ergebnis bekommen und woran man es erkennt.
 - **Architektur** - Grenzen, Schichten, Verbindungen.
 - **Team** - Rollenbeschreibungen für Agenten: von einer Rolle bis zu vielen.
 - **Pläne** - für Arbeiten, Entwicklung, Tests.
@@ -51,8 +53,8 @@ Tragende Elemente sind das, was das Projekt vor dem Zerfall bewahrt. Je größer
 
 Ein Gate ist ein Punkt, über den die Arbeit nicht hinausgeht, bis sie geprüft wurde. So wandert ein Fehler nicht weiter die Kette entlang.
 
-- **Vertrag** - die Arbeit beginnt nicht, bis Sie freigegeben haben, was Sie bekommen und wie es geprüft wird.
-- **Prüfung der Aufgabe** - ein Agent wird nicht gestartet, bis der Tech Lead seine Aufgabe erneut gelesen und die Prüfung aufgeschrieben hat (`team/task-check-template.md`): Einen Fehler in der Aufgabe sieht weiter unten in der Kette niemand.
+- **Vertrag** - die Arbeit beginnt nicht, bis Sie freigegeben haben, was Sie bekommen, und den Beginn der Arbeit gewählt haben, nachdem der Tech Lead die Hälfte für die Agenten ergänzt hat.
+- **Prüfung der Aufgabe** - ein Agent wird nicht gestartet, bis Sie seinen Start gewählt haben: Die Aufgabe kann zuerst geprüft werden. Seine eigene Aufgabe prüft der Tech Lead selbst schlecht, und einen Fehler in der Aufgabe sieht weiter unten in der Kette niemand.
 - **Checker** - Code geht nicht weiter, bis er auf Fehler, Unstimmigkeiten und Konsistenz geprüft wurde.
 - **Reviewer** - eine große Änderung wird nicht ohne Sicherheits-Review abgeschlossen.
 - **Tester** - das Ergebnis wird nicht ohne Tests abgenommen.

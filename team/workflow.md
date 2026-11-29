@@ -5,15 +5,17 @@
 ```text
 User → Tech Lead: request
   ↓
-Tech Lead: data gathering + interview
+Tech Lead: interview
   ↓ (if the project needs an architecture (there is an application or a system of several components), and it is missing or outdated)
-Tech Lead: a separate architectural mission with its own contract (the contract - based on the task, the code, and the documentation; the result - ARCHITECTURE.md; verification - the user reads and accepts the document) → task for the Architect (and the list of chains, if the Tech Lead decided it is needed - `team/roles/techlead.md`, "End-to-end chain run") → Checker per the architecture canon → the user accepts the document → mission closure. The first mission of a new application is an architectural mission. Then the chain continues with the contract of the original task
+Tech Lead: a separate architectural mission with its own contract (the result - ARCHITECTURE.md) → task for the Architect (and the list of chains, if the Tech Lead decided it is needed - `team/roles/techlead.md`, "End-to-end chain run") → Checker per the architecture canon → the user reads and accepts the document → mission closure. The first mission of a new application is an architectural mission. Then the chain continues with the contract of the original task
   ↓
-Tech Lead: reads `<project>/docs/<app>/ARCHITECTURE.md` (if the project has one), locates the files, drafts the contract
+Tech Lead: the "FOR THE USER" contract half (team/contract-template.md)
   ↓
-Tech Lead → User: approves the contract
+Tech Lead → User: approves the "FOR THE USER" half
   ↓
-Tech Lead: task for an agent → task check (`<task>.check.md` per team/task-check-template.md) → agent launch. The same before every agent launch below
+Tech Lead: the "FOR AGENTS AND ACCEPTANCE" half → the user's choice → the contract is `approved`, the work begins
+  ↓
+Tech Lead: task for an agent (team/task-templates.md) → the user's choice → agent launch from the task file. The same before every agent launch below; the user's choice - `team/roles/techlead.md`
   ↓
 Tech Lead → Developer: coding task
   ↓
@@ -34,6 +36,8 @@ Tech Lead → User: result + deployment instruction (what to verify and deploy b
 Tech Lead → Tester: test run on production (automated + instructions for the manual ones, B/C)
   ↓
 Tech Lead → User: test results + manual steps (B/C)
+  ↓
+Tech Lead: accepts the work → hands it over to the user (team/contract-template.md, rule 11)
   ↓ (the user has accepted the result)
 Tech Lead: mission closure - in the contract `status: closed`, `closed_at`; the project's plan and decisions updated (`PLAN.md`, `DECISIONS.md`); a commit proposed to the user (commit and push - after the user agrees)
 ```
@@ -48,11 +52,12 @@ Closure is a separate step, because without it the next session cannot tell a fi
 - Agents do not edit team/ files (roles, workflow, templates). The Tech Lead edits them only when the user explicitly asks for it because the document does not fit the project's tasks
 - The Tech Lead keeps track of when it is time to commit and proactively tells the user: before launching the Developer (a clean state), after the Developer's work, after a closed part of the contract. Commit and push - only after the user agrees
 - A mission is a container of work; the contract inside it is drafted when a result is being made from it (plain research - no contract). Plans are flexible: a large plan - many missions, a small one - a single mission; the size is set by the Tech Lead
-- A task is checked before every agent launch and before it is sent to an agent by message (`team/roles/techlead.md`; how to check - `team/task-check-template.md`; hook - `team/hooks/task-review.md`)
+- An agent is launched only from a task file and by the user's choice; the work under the contract begins by their choice after the half for agents (`team/roles/techlead.md`; [Claude Code] hook - `team/hooks/task-review.md`)
+- An agent of any role reads in full by itself before work the documents of its role - from the role documents list, which is set up in every project (`<project>/team/ROLE_DOCS.md`, blank form - `team/role-docs-template.md`): this way it starts work with the rules of its role, not with what it remembered. These documents are not in the task; which ones it read - in the report ("Read from the list"). The list is kept by the Tech Lead, who without a hook checks the reading by the report (`team/roles/techlead.md`; [Claude Code] hooks - `team/hooks/role-docs-read.md`, `team/hooks/role-docs-list.md`)
 - If the project has an onboarding (`ONBOARDING.md`, template `team/onboarding-template.md`), it is the only startup procedure for a new Tech Lead chat. When the context is running out - not compact, but a handoff to the session log and a fresh chat per the onboarding; the mission continues from the same place because its state is on disk (contract, tasks, reports), while the previous chat's agents are not available in the new one
 - The project's patterns (`PATTERNS.md`, if it exists) - the canon of "how": the Developer checks against it before coding, the Checker verifies conformance
-- The architecture canon `team/architecture-canon.md` is mandatory for any architecture edit: a reference to it goes in every task that writes, edits or checks the architecture. The Architect writes per it, the Checker checks against all its sections (including - no new repeats and no tangled places, `team/roles/checker.md`, step 5d); a deviation = `[HIGH]`, the edit is not accepted
-- End-to-end chain run: whether it is needed and which chains - decided by the Tech Lead and written in the "End-to-end chain run" field of the task (`team/roles/techlead.md`, "End-to-end chain run"); the executor runs through the named chains after the work, the Checker - the same ones independently, the Reviewer / final check - all chains (mandatory; who does it is decided by the Tech Lead based on the project's complexity); in a simple application without a list of chains there is no run
+- The architecture canon `team/architecture-canon.md` is mandatory for any architecture edit; the roles that write, edit and check the architecture lead to it: the Architect writes per it, the Checker checks against all its sections (including - no new repeats and no tangled places, `team/roles/checker.md`, step 5d); a deviation = `[HIGH]`, the edit is not accepted
+- End-to-end chain run: whether it is needed and which chains from the application's list - decided by the executor, who runs through them after the work (`team/roles/techlead.md`, "End-to-end chain run"), the Checker checks their choice and runs through the same ones independently, and if the run was skipped when it was needed, or the choice is incomplete - the missing ones too (`team/roles/checker.md`, step 5f), the Reviewer / final check - all chains (mandatory; who does it is decided by the Tech Lead based on the project's complexity); in a simple application without a list of chains there is no run
 - A user-AI interaction document longer than 200 lines is split into parts by meaning, not by line count. The main file is a short table of contents: which part is about what and when to read it; the AI reads only the part it needs. Interaction documents are the ones the user and the AI work on together and that the AI rereads as the work goes on: `DEPLOY.md`, `ARCHITECTURE.md`, `PATTERNS.md`, `ONBOARDING.md`; the rule also applies to new documents of this kind, even if they are not in this list. Roles and skills are not interaction documents - roles have their own limit in `new-role`. Why: otherwise the whole document goes into the context anew on every access
 
 ## Artifacts
@@ -62,17 +67,17 @@ Missions are numbered sequentially. A number + a short description: `team/missio
 ```text
 team/missions/
   001_short-name/
-    contract.md              Contract (goal, scope, verification)
+    contract.md              Mission contract (team/contract-template.md)
     DEPLOY.md                Deploy instructions for the user (if the mission is deployed)
+    agents.md                IDs of launched agents and launch errors (if the launch document says to record them)
     research/                Research within the mission (if any)
     tasks/
       <role>.md              Task for a role: developer.md, checker.md, reviewer.md, tester.md, architect.md, researcher.md
-      <role>.check.md        Task check before the launch (team/task-check-template.md)
     reports/
       developer.md           Developer's report
       checker.md             Checker's report
       reviewer.md            Reviewer's report
-      architect.md           Architect's report (if the result is not ARCHITECTURE.md itself or its extensions ARCH_*.md)
+      architect.md           Architect's report (also when the result is ARCHITECTURE.md itself or its extensions ARCH_*.md)
       researcher.md          Researcher's report
       tester-plan.md         Test plan (Tester PLAN)
       tester-run.md          Test results (Tester RUN)
@@ -87,7 +92,7 @@ team/missions/
 | Step | Can be skipped if |
 |---|---|
 | Contract | The task is trivial (1-2 files, no risks) |
-| Checker | The changes are isolated (a new file, no consumers) and do not introduce their own variant of something the project already has (a second helper, a different name for the same concept): otherwise the consistency check is lost. Except a task where chains are named (end-to-end chain run) |
+| Checker | The changes are isolated (a new file, no consumers) and do not introduce their own variant of something the project already has (a second helper, a different name for the same concept): otherwise the consistency check is lost. Except work where an end-to-end chain run is needed (the executor's report, "End-to-end chain run") |
 | Reviewer | A small edit already covered by the Checker |
 | Tester | No deploy, preparation only |
 | DEPLOY.md | The changes do not go to the server (local analysis only / a one-off CLI artifact not copied to production) |

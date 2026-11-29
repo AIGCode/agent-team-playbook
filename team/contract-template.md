@@ -1,175 +1,91 @@
+# Contract template
+
+The Tech Lead writes the mission contract by the rules below, in the form from the "Form" section. A filled-in example - `team/contract-example.md`.
+
+## Rules
+
+1. **The contract says what should come out, not how.** It has no method of work, order of steps, executors or method of verification: the agents know these from their roles and role documents. Every sentence of the half for agents - the goal, the table rows, the condition "For all rows" - passes two checks: (a) the method can be changed - the sentence stays true however the result is built; with another method it becomes false - this is a guide to action, it is not in the contract, even if that is how an agent's report puts it; (b) visible from the result - whether it is met can be understood by looking at the finished result and not knowing how it was made. A negation is allowed only as a property of the result ("the check is not noisy"), but not as a ban for the executor ("do not create…"): a ban on a method is a rule, its place is in the architecture or the canon. *Why:* a signed contract outweighs the agent's knowledge; a method written down by the Tech Lead becomes binding for the one who knows better.
+2. **Two parts with different weight for the user.** "The idea" - so that the user understands what we are up to and what it consists of; nothing is demanded or built by it. "What you will get" - a binding list: by it the user demands, by it the Tech Lead delivers the work.
+3. **Each "What you will get" item is expanded by its own section in full: a goal, a table under it.** The goal says what this result is for and what the executor strives for; the table - "part of the result → what should come out". The rows are closed, but the goal is not reached - the work is not done; a row conflicts with the goal - the executor reports it rather than closing the row. There is no item without a table and no row that does not lead to an item of the list. *Why:* the user sees what the promised result consists of and can recheck it; the Tech Lead accepts the work row by row, not "overall".
+4. **The goal is the state after the work, not the way to it.** The goal says what will become true when the work is done, and who benefits from it and how. It is written through the eyes of the one who uses the result, not the one who builds it.
+5. **A row is one part of the result in full.** "What should come out" - the end state and what shows it (a file, an output, behavior). A row is clear without its neighbors.
+6. **There are no sources in the contract.** A row is written from what the Tech Lead already knows: from the approved half for the user, the user's decisions and what has already been read. The table has no "Source" column, and there is no need to dig up a source for a row. The Tech Lead does not write technical content of their own: what they do not know is not in the row - the executor will find it out. If a row is taken from an agent's report, only the result comes from it - what will come out and what shows it - in the words of the "What you will get" list; how the report proposes to build it (the numbers and count of code parts, file names, which block, the order) does not go into the row. *Why:* requiring a source for every row forces launching agents only to fill in the contract.
+7. **No research is done for the sake of the contract.** There are no questions in the contract; the unresolved matters without which the result cannot be named, the Tech Lead brings to the user as one list. Research comes in two kinds. Needed for the work itself - it is written in the contract as a row, it is the first stage of the work on the item. Without it it is unclear what to do at all - this is separate work before the contract, and it is launched at the user's word. An agent launched only to complete the contract is an error.
+8. **Order - only as a requirement of the result.** If the result depends on the order, this is one sentence in the row: what must come earlier and what depends on it.
+9. **A constraint - only a boundary of the user or a link to a rule.** A ban that is in neither the user's decision, nor the architecture, nor the canon is not in the contract.
+10. **A task for an agent is cut from the sections.** The task's "Result" (`team/task-templates.md`) - the goal of the section, "Done when" - the rows of its table; the task's "Context" - the contract's "Context" section. The agent does not work by "The idea".
+11. **Acceptance - every row and the goal.** The Tech Lead checks every row against the artifact, a sample does not count, and looks at whether the goal of the section is reached; the work is delivered to the user by the "What you will get" list.
+12. **The parts fold.** The half for the user is open, each section of the half for agents and "Context" - a folded block: the user opens what they want to check.
+13. **The halves are written in turn.** First the half "FOR THE USER" is written, then a stop and approval by the user, and only after it the half "FOR AGENTS AND ACCEPTANCE". Until the approval there is no half for agents in the contract at all. *Why:* the sections for agents expand the "What you will get" list item by item; written before the approval, they diverge from what the user corrected, and they have to be rewritten.
+
+## Form
+
+~~~~
 # DRAFT - Contract: <name>
 
-> # DRAFT - NOT APPROVED
-> <If the work rests on a provisional basis (draft architecture, decisions not yet accepted) - say so explicitly here: what to treat as a hypothesis rather than a fact. If the basis is solid - remove this line.>
-
-> **The contract has two parts.**
-> **PART 1 - for the user:** what we are doing, why, and how we verify it - in plain language. Self-contained: to understand the scope, there is no need to open other documents. Three layers - a pyramid: 1 - what it is and why, 2 - how it works, 3 - the details.
-> **PART 2 - for the executor (AI):** the exact steps, endpoints, fields, sources - how exactly to do it and where to take the data from.
-> Layer 3 is linked to part 2 by the item label (T1, T2... / E1, E2...). Layers 1-2 have no labels.
-
-<!--
-The filling rules sit in comments next to the section they belong to. In the finished contract the comments can be deleted.
-THE CONTRACT DOES NOT MAKE DECISIONS ABOUT HOW THE APPLICATION IS BUILT. It says what should come out and refers to decisions already made (architecture, DECISIONS). Found an open question about how things are built (data schema, where things live, how errors are handled, how data is written) - stop: design first (Architect + Developer) and approval by the user, then the contract. Otherwise the executor will neatly build an unthought-out solution, and the reviewers will accept it as agreed.
-ORDER: part 1 → approval by the user → part 2. Part 2 is not written before approval: if part 1 is edited, the work on it is lost.
-BRIDGE: labels only in layer 3 and in part 2. The dependency is one-way - part 1 is clear without part 2; part 2 expands part 1, not the other way around.
--->
+> <Provisional basis, if any: what to treat as a hypothesis.>
 
 ---
 
-# PART 1 - FOR THE USER
-
-<!--
-Part 1 is a conversation between two friends. You tell a friend what we are going to do and why, the way you would tell them in person: in your own words, with what you both already know from the conversation. The friend knows the project, but was not part of this conversation and will not go digging into the files.
-
-FORM: an enumeration - as a list; a process or a data path - as a diagram with arrows ↓; what it will look like - as a screen mockup; a structure or a hierarchy - as a tree. Prose only connects and explains, it does not replace lists and diagrams.
-LANGUAGE: no code snippets, commands, field names, endpoints, internal numbers, or "go read file X" - all of that goes in part 2. A technical term - only as an anchor, when it has to be relied on, and with an immediate translation into human language. Show a result through the function ("we can publish a listing"), not through the mechanics ("the API returned X"). Honestly: without smoothing over the risks and without nudging toward agreement.
-EDITING: a new piece goes into the layer whose question it answers, not where the gap was noticed. The layers do not repeat each other: each next one expands the previous one. Many edits and the layers have drifted - part 1 is rewritten in full, not patched.
--->
+# FOR THE USER
 
 <details open>
-<summary><b>Layer 1. What we are up to</b></summary>
+<summary><b>The idea and what you will get</b></summary>
 
+## The idea
 
-<!--
-The friend asked: "So, what are you up to?" Tell them.
-Here: what we are doing, why, a list "what you will get" (all the results of the mission), what you do, what goes to the server, one line - what is not here. Nothing else: after this layer the essence is already clear.
--->
+<What we are up to and why - the way you would tell a friend. In human words, without file names and rule numbers.>
 
-<What we are doing and why.>
+<What it consists of - as a tree or a diagram ↓: each result broken down into parts.>
 
-**What you will get:**
-- <what will exist after the mission: a file, a section of a document, a working function - not an action>
+## What you will get
 
-**What you do** - <each user action and the document they follow to do it>. <No actions - "nothing except approving the contract".>
+1. <what will exist after the mission - not an action>
+2. <...>
 
-**Server** - <what goes to the server and when / "we do not touch it".>
+**What you do** - <each user action and the document they follow to do it>.
 
-**What is not here:** <one line; in detail - layer 3, "What is NOT included".>
+**Server** - <what goes to the server and when / "we do not touch it">.
 
-</details>
-
-<details>
-<summary><b>Layer 2. How it will work</b></summary>
-
-
-<!--
-The friend got interested: "And how will it work?" Tell them in more detail.
-Here: how it is built and what it looks like - the model, screens, the data path, where things are stored; risks. No steps and no executors: that is layer 3.
--->
-
-<A diagram with arrows ↓ - if there is a chain (a data path, the order of steps, who reacts to what). No chain - do not draw a diagram.>
-
-<How it is built - prose connects and explains the diagram.>
-
-**Risks**
-- <what can go wrong> - <how we protect ourselves / roll back. Honestly, in human language.>
-
-</details>
-
-<details>
-<summary><b>Layer 3. The details</b></summary>
-
-
-<!--
-The friend says: "Let's go through the details, I want to check." Walk them through everything.
-At the end of each paragraph, in parentheses - the item label (T1, T2...), by which part 2 is linked to it.
-Here: the steps by stage (for example, before the build / the build) - in prose, a paragraph per stage, each with a label; what is outside the mission. There is no table of steps in part 1: the detailed "how we verify" for each step is in part 2, "Specification by item".
-End with what will tell you both it is done - a checklist: the work is accepted by it (part 2, "Acceptance"). The checklist contains every result from the "what you will get" list of layer 1 and every step label of this layer, each item has a step label. Each item has a visible result: what the user will see, not what the agent did. Below the checklist - the line "Not counted as done": which pro-forma answers do not close the work.
-A SUMMARY IS MANDATORY: layer 3 opens with a summary - what it covers and in which groups of steps, 2-3 sentences of prose. Before each table - a preview: what it covers and what matters most, 1-2 sentences; not a table of contents. Details are not shown without a summary.
--->
-
-<Layer summary: what it covers and in which groups of steps.>
-
-**<Stage>**
-
-<What we do at this stage and why - in human language.> (T1)
-
-### What is NOT included
-
-- <what is deliberately outside this mission and where it goes (another mission / stage / decided separately)>
-
-### How we will know it is done
-
-- [ ] <...>
-
-Not counted as done: <what looks done but does not close the work.>
-
-</details>
-
-<!--
-CHECK BEFORE SHOWING: read part 1 as if you were this friend: did you understand everything and did you not get bored. Cross-check the labels: every label of layer 3 and every result of "what you will get" is in the checklist.
--->
-
----
-
-# PART 2 - FOR THE EXECUTOR (AI)
-
-<details>
-<summary><b>Part 2 in full</b></summary>
-
-> The exact specification. The labels match layer 3 of part 1. It is written only after the user has approved part 1. Before approval there is one line here: "Part 2 - after approval of part 1".
-
-<!--
-Precision over readability.
-- Endpoints, methods, exact field names, versions - verbatim.
-- Sources explicitly: the reading order + which file is the source of truth for which fields. No "it will figure it out".
-- The provenance of the item list (the report or document the list is taken from) - so completeness can be cross-checked.
-- The provisional is marked: an item rests on a draft decision - say so, do not present it as a fact.
-- Scope isolation in technical terms (what is read-only, do not copy tokens).
-- An entry point for continuation across days / by another lead.
--->
-
-## Versions / environment
-
-<API versions, environment>
-
-## Data sources (reading order)
-
-1. <file - why read it>
-2. <file - the source of truth for which fields>
-
-<The provenance of the item list: the report or document the list is taken from (+ lines), where completeness is cross-checked.>
-
-## Specification by item
-
-### T1 - <name>
-- Request/steps: <endpoint, method, fields>
-- Expected: <what we count as success>
-- How we verify: <what we will do to make sure; expands the part 1 checklist item with this label>
-- Field source: <the application's documentation (`docs/<app>/`) or a report>.
-
-## What we do not touch (technically)
-
-- <read-only files, tokens, production>
-
-## Facts log - requirements for the result
-
-The log in `reports/` is the document by which the next step is taken. It must be self-contained:
-- **One item = one fact**, by label. Do not pile things together.
-- **A verdict for each item:** confirmed / works differently (how exactly) / not verified (why).
-- **The fact concretely, without clutter:** what the system actually does + the minimally necessary evidence. Do not paste raw dumps.
-- **Mark the unverified explicitly**, with a reason - no silent gaps.
-- **Consequence** (if any): what the fact affects downstream; if it changes a decision - move it to `<project>/DECISIONS.md`.
-- **Reads on its own:** the next step is clear without restarting the work and without someone else's context.
-
-## Acceptance (for the Tech Lead)
-
-- **The work is not accepted until all the "How we will know it is done" items (part 1) are met.** If any item is unmet or marked "not verified" without justification - the work is returned to the developer for revision, and the contract is not closed. An item "not verified, because..." with a justification is not accepted automatically: the Tech Lead takes it to the user, and the user decides - accept it as is, verify it differently, or return it for revision. Otherwise "not verified - no access" becomes a way to close the contract without verifying anything.
-- **If the result requires user actions** (deploy, manual steps on the server, manual configuration outside the code) - the developer prepares a separate instruction document in `DEPLOY.md` format (sample: `team/deploy-template.md`; result - `team/missions/<NNN>_<name>/DEPLOY.md`): self-contained, in plain language - what to upload/run, the expected output, rollback. Without it, work with manual steps is not accepted.
-
-## State and entry point
-
-- **Status:** <date, draft/approved/closed, what is already done>
-- **On return, start with:** <first step>
-- **Order / dependencies:** <sequence of items>
-- **Facts log:** <path to reports/, append not overwrite; requirements - see the section above>
+**What is not here:** <the boundaries of the mission>.
 
 </details>
 
 ---
 
-Statuses: `draft` - a draft, work not started; `approved` - the user has approved the contract, work in progress; `closed` - the result is accepted, the mission is closed (set by the Tech Lead at the closure step, `team/workflow.md`).
+# FOR AGENTS AND ACCEPTANCE
+
+Tables are for AI: the work does exactly what is in their rows. Nothing is built or accepted by "The idea".
+
+<details>
+<summary><b>1. <item 1 of the "What you will get" list, word for word></b></summary>
+
+**Goal.** <What will become true when the item is done, and who benefits from it and how - per rule 4. Several sentences.>
+
+For all rows: <what is true for every row of the table>.
+
+| Part of the result | What should come out |
+|---|---|
+| <part> | <the end state and what shows it> |
+
+</details>
+
+<details>
+<summary><b>2. <item 2></b></summary>
+
+...
+
+</details>
+
+<details>
+<summary><b>Context</b></summary>
+
+- <The user's decisions with a date.>
+- <Facts the agent cannot find on its own: versions, environment, the state the work starts from.>
+
+</details>
+
+---
 
 ```yaml
 status: draft
@@ -177,3 +93,6 @@ approved_by: none
 approved_at: none
 closed_at: none
 ```
+~~~~
+
+Statuses: `draft` - a draft, work not started; `approved` - the contract is approved, work in progress: the half for agents is written, and the user let the work start (in the contract menu - "Start work" or "Start as is", `team/hooks/task-review.md`); `closed` - the result is accepted, the mission is closed (set by the Tech Lead at the closure step, `team/workflow.md`).

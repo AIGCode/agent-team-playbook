@@ -2,7 +2,7 @@
 
 ## General rules
 
-1. Read the outcome/summary first: for most roles the outcome is a verdict, for the Developer - a status (DONE / PARTIAL / BLOCKED) and a criteria table
+1. Read the outcome/summary first: for most roles the outcome is a verdict, for the Developer - a status (DONE / PARTIAL / BLOCKED) and the "Done when" table
 2. The details (file:line) - only if you need to make a decision
 3. Do not load the whole report if the verdict is PASS
 
@@ -11,9 +11,9 @@
 | Check | How |
 |---|---|
 | Status? | DONE - on to the Checker; PARTIAL / BLOCKED - read the Issues and questions, decide: finish it, rephrase the task, or take it to the user |
-| Acceptance criteria closed? | The table "acceptance criterion - met - how verified": every criterion from the task is in the table, and for the met ones it says how it was verified |
-| Task done? | Compare "what to do" with "what was done" |
-| In scope? | Did not touch files outside the whitelist |
+| "Done when" closed? | The table "'Done when' line - met - how verified": every line from the task is in the table, and for the met ones it says how it was verified |
+| Task done? | Compare the task's "Result" with "What was done" |
+| Within the boundaries? | Did not touch what is outside the task's "Boundaries"; in "Where it was done and why" every place has why it is there |
 | Follows the architecture? | Structure as in ARCHITECTURE.md (if present) |
 | Patterns observed? | Check against the project's `PATTERNS.md` (in the sample - PDO prepared statements, htmlspecialchars, error handling) |
 | Any questions? | Read the "questions for the Tech Lead" section |
@@ -22,7 +22,7 @@
 - "While I was at it, I also fixed..." - went beyond scope
 - "It didn't work out, so I did it differently" - a deviation from the architecture
 - No report of what did not work - hiding problems
-- Status DONE, but the table has a criterion without "how verified" or lacks it altogether - completion is not confirmed
+- Status DONE, but the table has a "Done when" line without "how verified" or lacks it altogether - completion is not confirmed
 
 ## Architect
 
@@ -30,6 +30,7 @@
 |---|---|
 | Task done? | Designed what was asked (architecture / mapping) |
 | Source of truth observed? | Fields and API versions taken from the application's documentation, not from memory |
+| Within the boundaries? | Did not touch what is outside the task's "Boundaries"; in "Where it was done and why" every place has why it is there |
 | Implementable in stages? | Each component is a separate task for the Developer, no "everything first" |
 | "Needs verification" marks? | Anything not confirmed by the docs is marked, not invented |
 | Any questions? | Read the "Questions for the Tech Lead" section |
@@ -66,9 +67,9 @@ Rules table: an "OK" without a comment on how it was checked counts as unchecked
 
 | Verdict | Action |
 |---|---|
-| PASS (plan) | Every acceptance criterion of the contract is covered by a test or marked "not tested, because..." - approve the plan, launch the run |
-| PASS (run) | Automated tests A passed and cover the contract's criteria (the rest moved to B/C) - hand the manual steps to the user |
-| FAIL | Analyze: a bug in the code, in the test, or a criterion not covered? |
+| PASS (plan) | Every row of the contract is covered by a test or marked "not tested, because..." - approve the plan, launch the run |
+| PASS (run) | Automated tests A passed and cover the contract's rows (the rest moved to B/C) - hand the manual steps to the user |
+| FAIL | Analyze: a bug in the code, in the test, or a contract row not covered? |
 
 ## Researcher
 
