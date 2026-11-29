@@ -12,7 +12,7 @@ Order from top to bottom: result → done when → boundaries → context → re
 # Task: [name]
 
 ## Result
-[What should come out and why - 3-5 lines: what result is needed and what it leads to]
+[What should come out and why - 3-5 lines: what result is needed and what it leads to. A task under a contract is cut from its section (`team/contract-template.md`, rule 10)]
 
 ## Done when
 - [ ] [What the result will be - its property, not the agent's work, - and by which artifact this is visible: a file, an output, a quote. Checking the line: the agent has done it, but the result is bad - can that be? It can - the line describes the work, not the result: rewrite it as a property without which the result cannot be bad. Not what to prove it with: which probes, scripts and format of verification, the agent chooses itself]
@@ -23,9 +23,12 @@ Order from top to bottom: result → done when → boundaries → context → re
 - Area of work: [what changes - a function, an area, a document - in the words of the result, without a list of files]
 - Do not touch: [modules, applications, documents outside the work]
 - [What the agent does not decide itself but writes as a question]
+- [A task on code or its check - the line as is:] The code is not built or checked by the specification's "The idea": only the rows of the tables go to the code. The code goes differently than "The idea" - into the report, a row's result is not changed without coordination (`team/functional-spec-template.md`, rule 2).
 
 ## Context
 [What the agent cannot find on its own: the mission contract - what should come out; the contract's "Context" section - the user's decisions, API versions, environment, the state the work starts from; a constraint it cannot know about - with a reason. Steps and the method are not carried over into the task: how to do it, the agent decides itself by its role]
+
+[Work in an application - the line as is:] Recorded problems (comparison of the area of work with the application's problems file, `team/architecture-canon.md`, 9.4): [entries of the problems file that the area of work touches] or "none"
 
 What I know along the way (a hint, not an instruction):
 - [What the Tech Lead already knows about the place of work, without a search for the sake of the task. Nothing to say - remove the line]

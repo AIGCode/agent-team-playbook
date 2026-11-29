@@ -48,6 +48,8 @@ Load-bearing elements are what keep the project from falling apart. The larger i
 - **Plans** - of work, development, testing.
 - **Patterns** - the canon of "how": naming, layout, which method. A simple project gets by with a single `PATTERNS.md`, a complex one needs sets by role or by layer (`patterns/<name>.patterns.md`); what to set up is decided by the Tech Lead.
 - **Security** - rules of secure code.
+- **Code rules** - what parts the code is assembled from, how a part grows and what is not allowed in it; each new piece of code the Developer records in the new phrases table, so as not to repeat one that already exists. The blank form and the example - `team/code-rules-template.md`, `team/code-rules-example.md`.
+- **Specification** - what the application does in each case, in tables; the code is built by its rows, and you approve the behavior, not the structure. The template - `team/functional-spec-template.md`.
 
 ## Gates
 

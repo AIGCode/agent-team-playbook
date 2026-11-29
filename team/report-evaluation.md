@@ -16,6 +16,9 @@
 | Within the boundaries? | Did not touch what is outside the task's "Boundaries"; in "Where it was done and why" every place has why it is there |
 | Follows the architecture? | Structure as in ARCHITECTURE.md (if present) |
 | Patterns observed? | Check against the project's `PATTERNS.md` (in the sample - PDO prepared statements, htmlspecialchars, error handling) |
+| Elements gone through? | The "Elements" section: which elements it created or changed, which of their code rules it went through and what triggered; a stop or an agreement change - a question in the report; no new code - "no" |
+| New phrases recorded? | The "New phrases" table: every new or changed piece of code is in it, each with what was done about the repeat; no new code - "no" |
+| The root, not on top? | The section is present; the work came to a problem - the piece is stopped and the problem is in the report, not bypassed |
 | Any questions? | Read the "questions for the Tech Lead" section |
 
 **Red flags:**

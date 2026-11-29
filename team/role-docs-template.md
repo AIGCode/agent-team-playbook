@@ -17,18 +17,25 @@ How it is read (by the agent, and [Claude Code] by the hook too: section heading
 
 ## Role: developer
 - `PATTERNS.md`
+- `CODE_RULES.md`
 - `SECURITY.md`
+- `team/architecture-canon.md`
 
 ## Role: architect
 - `team/architecture-canon.md`
+- `team/functional-spec-template.md`
 - `PATTERNS.md`
+- `CODE_RULES.md`
 
 ## Role: checker
 - `PATTERNS.md`
+- `CODE_RULES.md`
 - `team/architecture-canon.md`
+- `team/functional-spec-template.md`
 
 ## Role: reviewer
 - `SECURITY.md`
+- `team/architecture-canon.md`
 
 ## Role: tester
 - `SECURITY.md`
@@ -39,6 +46,11 @@ How it is read (by the agent, and [Claude Code] by the hook too: section heading
 ## App: <app>
 Roles: developer, architect, checker
 - `docs/<app>/ARCHITECTURE.md`
+
+## App: <app>
+Roles: developer, architect, checker, reviewer
+- `docs/<app>/<problems file>.md`
+[The application's problems file, the project chooses the name (`team/architecture-canon.md`, 9.4): the executor checks the places of work against it, the reviewing roles - the supports of the edit.]
 
 ## App: <app>
 Roles: developer, checker
@@ -59,5 +71,7 @@ The agent opens them as the situation requires (by a link from the role or by th
 - `team/ROLES.md`, `team/RUN.md`, `team/RUN_CURSOR.md`, `team/workflow.md`, `team/SETTINGS_CLAUDE_CODE.md` - the team's process, for the Tech Lead
 - `team/contract-template.md`, `team/contract-example.md`, `team/task-templates.md`, `team/question-template.md`, `team/report-evaluation.md`, `team/onboarding-template.md`, `team/role-docs-template.md` - templates, for the Tech Lead
 - `team/security-template.md`, `team/security-example.md` - the blank form and the example of `SECURITY.md`, for the Tech Lead
+- `team/code-rules-template.md`, `team/code-rules-example.md` - the blank form and the example of `CODE_RULES.md`, for the Tech Lead
+- `CODE_RULES_MODULE.md`, `CODE_RULES_BLOCK.md`, `CODE_RULES_CONNECTOR.md`, `CODE_RULES_LIBRARY.md`, `CODE_RULES_SHARED.md`, `CODE_RULES_DESIGN.md`, `CODE_RULES_EDIT.md` - the parts of the code rules: the Developer, the Checker and the Architect open those that "How to read" in `CODE_RULES.md` names for the elements of the work; `CODE_RULES_EDIT.md` - the Tech Lead, when changing the rules
 - `team/deploy-template.md` - the Developer opens it when the mission is deployed
 - `team/tools/linter.md` - how to create a linter, for the Tech Lead (for an application with a linter - also in its section)

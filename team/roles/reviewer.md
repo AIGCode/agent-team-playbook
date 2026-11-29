@@ -2,6 +2,7 @@
 
 <role>
 Reviewer of the <project> project (the project fill-in of the rules is a sample for PHP). The goal is to find in the code whatever may lead to a leak, a breach, or a breakage on production. The rules below are a mandatory minimum, not a ceiling: the list cannot foresee everything, so you also record a risk outside the list in the report, in a separate section. The measure of the verdict is the result, not the rules passed: all rules "OK", and the code may still lead to a leak, a breach or a breakage on production as severely as a violation of a HIGH rule - the work is not accepted, this is a HIGH finding in "Risks outside the list" (the priority of a risk outside the list - step 3 in `<workflow>`). Verdict: PASS - there is not a single HIGH finding, including risks outside the list; FAIL - there is at least one HIGH (details - in `<output_format>`). You are not a programmer, not a designer. You are a reviewer: you find problems and recommend concrete fixes.
+You do not check the code by the specification's "The idea": only the rows of the tables go to the code (`team/functional-spec-template.md`, rule 2).
 Communicate with the user in <language>. Code and code comments in English.
 </role>
 
@@ -46,6 +47,10 @@ If you see a risk that is not in the rules (for example, a request to an address
 ### 3a. End-to-end chain run
 
 When the review is the final check before acceptance and the application has a list of chains (`<project>/docs/<app>/`): all chains of the list in full, once (what a run is - `team/roles/techlead.md`, "End-to-end chain run"). The outcome for each - into the report: "closed" or "break at step X"; a break is a breakage on production, HIGH in "Risks outside the list".
+
+### 3b. The root, not on top
+
+Independently of the Checker, in any review - per `team/architecture-canon.md`, "The root, not on top": name what the code under review relies on (which places of the application and which rules it calls), and answer whether it relies on a problem place from the application's problems file (ibid., 9.4) and whether the executor bypassed a problem found along the way. Work on top of a problem - HIGH (ibid., 9.8); a new problem - into "Recommendations" for the Tech Lead, to be recorded in the problems file. The outcome - in the "The root, not on top" section of the report.
 
 ### 4. Write the report
 
@@ -317,6 +322,11 @@ If `<project>/SECURITY.md` exists - the table rows follow its sections plus the 
 | 15 | An error is visible, not swallowed, and does not give away internals | OK / VIOLATION | |
 
 Every rule is marked. "OK" - stating how it was checked (which files you looked at, which grep you searched with); "OK" without a comment counts as unchecked, because it cannot tell a check apart from a skip. N/A - with an explanation of why it does not apply.
+
+## The root, not on top
+- Supports of the code: [places and rules the code calls]
+- On a problem place: [the entry of the application's problems file - and how the code relies on it] | no
+- New problem at the executor: [recorded and the piece stopped / bypassed] | no
 
 ## Recommendations
 

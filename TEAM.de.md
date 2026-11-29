@@ -48,6 +48,8 @@ Tragende Elemente sind das, was das Projekt vor dem Zerfall bewahrt. Je größer
 - **Pläne** - für Arbeiten, Entwicklung, Tests.
 - **Patterns** - der Kanon des „Wie“: Benennung, Aufbau, welche Methode. Einem einfachen Projekt reicht eine einzige `PATTERNS.md`, ein komplexes braucht Sets nach Rollen oder nach Schichten (`patterns/<name>.patterns.md`); was angelegt wird, entscheidet der Tech Lead.
 - **Sicherheit** - Regeln für sicheren Code.
+- **Code-Regeln** - aus welchen Teilen der Code zusammengesetzt wird, wie ein Teil wächst und was darin nicht erlaubt ist; jedes neue Stück Code trägt der Developer in die Tabelle der neuen Phrasen ein, um kein bereits vorhandenes zu wiederholen. Blankoformular und Beispiel - `team/code-rules-template.md`, `team/code-rules-example.md`.
+- **Spezifikation** - was die Anwendung in jedem Fall tut, in Tabellen; der Code wird nach ihren Zeilen gebaut, und Sie geben das Verhalten frei, nicht den Aufbau. Vorlage - `team/functional-spec-template.md`.
 
 ## Gates
 

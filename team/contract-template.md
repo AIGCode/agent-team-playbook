@@ -1,6 +1,6 @@
 # Contract template
 
-The Tech Lead writes the mission contract by the rules below, in the form from the "Form" section. A filled-in example - `team/contract-example.md`.
+The Tech Lead writes the mission contract by the rules below, in the form from the "Form" section. A filled-in example - `team/contract-example.md`. The model of the form is the functional specification (`team/functional-spec-template.md`): "The idea" for the user, tables for AI.
 
 ## Rules
 

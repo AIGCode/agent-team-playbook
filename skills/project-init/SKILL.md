@@ -34,7 +34,7 @@ The project's single entry point: a new session reads it first and follows the l
 
 Contains:
 - What the project is (1-2 sentences)
-- A table of the key files (name, purpose) - only those to start reading from; the full folder map is in `INDEX.md`
+- A table of the key files (name, purpose) - only those to start reading from; the full folder map is in `INDEX.md`. The application's problems file, if it has been set up, - in it (`team/architecture-canon.md`, 9.4)
 - Key rules for working with the project. Special project procedures that the model cannot guess (for example, a non-standard rollout order) - here too, as a line
 - API, versions, endpoints (if any)
 - Build/test commands (if any)
@@ -74,7 +74,7 @@ Extension examples:
 - `ARCH_API.md` - external APIs, versions, endpoints (security rules - in `SECURITY.md`)
 - `ARCH_DATABASE.md` - DB schema, migrations
 - `ARCH_BACKEND.md` - the server side
-- `ARCH_FEATURES.md` - features, managers
+- `ARCH_MODULES.md` - the application's modules and the links between them (what the application does in each case - in the functional specification, `team/architecture-canon.md`, 10.1)
 
 Who writes it: the Architect per the Tech Lead's assignment (see the Architect role). Who edits it later: globally - the Architect; pointwise - the Tech Lead and only on the user's instruction.
 
@@ -89,7 +89,16 @@ It scales: a simple project - a single `PATTERNS.md`; a complex one - sets by ro
 
 The entry format is a decision, not prose: "for X - always Y, not Z" + a micro-example. Do not silently make up a new situation: no pattern - the agent proposes it in the report (with the reason), the Tech Lead decides and adds it to `PATTERNS.md` - they are the only writer of patterns, so that the canon does not drift apart (in a project without a team - whoever runs the project).
 
+What parts the code is assembled from, how a part grows and what is not allowed in it - not here, but in `CODE_RULES.md` (below).
+
 Create: when more than one agent works on the code or the patterns start to drift apart.
+
+#### CODE_RULES.md
+Code writing rules: what parts the code is assembled from (module, block, connector, library, shared block), how each part grows and what is not allowed in it, the copy measure and the design rules. The Developer writes by them, the Checker checks against them. The difference from `PATTERNS.md`: patterns - how the project does recurring things (naming, layout, helpers), code rules - what the code is assembled from, so that the parts do not mix responsibilities when new things build up in them.
+
+The template and an example of filling it in - `team/code-rules-template.md` and `team/code-rules-example.md`: the rules of the blank form go into the project as is, the "As in the project" places are filled in for the project. `CODE_RULES.md` - the entry point, the parts by element - `CODE_RULES_*.md` next to it (blank form, "How to read").
+
+Create: when the project has code that agents will add to; in a project with a team - by the Tech Lead together with the user, when assembling the load-bearing elements at the start.
 
 #### INDEX.md
 A map of the project: which folders and files, what each is for, how to find what you need.
@@ -168,6 +177,7 @@ Contains:
 - Deadline estimates (if any)
 - Blockers and dependencies
 - Marks before the items that touch a section of the architecture recognized as tangled (if the project has an architecture: `team/architecture-canon.md`, 3.5)
+- A link to the application's problems file; the root of a problem and the functions frozen on it, emergency fixes (`team/architecture-canon.md`, 9.2, 9.4, 9.7)
 
 `PLAN.md` - the stages and status of the whole project. In a project with a team, work on the plan goes in missions: a large plan item - several missions, a small one - one; each mission has its own contract, and `PLAN.md` is updated when it is closed.
 
@@ -262,7 +272,7 @@ Application code: each application is in its own folder `<project>/dev/<app>/` (
 Create: with the first application.
 
 #### docs/
-Detailed documentation on applications: `docs/<app>/ARCHITECTURE.md` (the application architecture - the mission's source of truth), plus API descriptions, data flows, guides, procedures, the application's setup document - the installation values (`team/architecture-canon.md`, 5.1) and, if needed, `docs/<app>/DECISIONS.md` - the decisions of one application (see `DECISIONS.md`).
+Detailed documentation on applications: `docs/<app>/ARCHITECTURE.md` (the application architecture - the mission's source of truth), plus API descriptions, data flows, guides, procedures, the application's setup document - the installation values (`team/architecture-canon.md`, 5.1), the functional specification - what the application does in each case (`docs/<app>/spec/`, template `team/functional-spec-template.md`), the application's problems file (`team/architecture-canon.md`, 9.4) and, if needed, `docs/<app>/DECISIONS.md` - the decisions of one application (see `DECISIONS.md`).
 
 The difference from `research/`: here - what describes the application and is needed while it lives; in `research/` - research (question, method, conclusions).
 
@@ -290,6 +300,8 @@ team/
   contract-template.md, task-templates.md, question-template.md, deploy-template.md, report-evaluation.md
   architecture-canon.md - the architecture canon: how to write and edit the architecture
   security-template.md, security-example.md - a template and a PHP example for the project's SECURITY.md
+  code-rules-template.md, code-rules-example.md - the blank form and the example of the project's code writing rules
+  functional-spec-template.md - the template of the application's functional specification
   contract-example.md - a filled-in example of a contract per contract-template.md
   onboarding-template.md - onboarding a new chat in stages instead of compact
   role-docs-template.md - the blank form of the role documents list
@@ -334,6 +346,7 @@ ARCHITECTURE.md             (the server architecture; the application detail - i
 PATTERNS.md                 (the canon of "how"; a complex project - patterns/<name>.patterns.md by role or by layer)
 INDEX.md
 SECURITY.md
+CODE_RULES.md               (code writing rules, the entry point; parts - CODE_RULES_*.md next to it; blank form - team/code-rules-template.md)
 CONTEXT.md
 DECISIONS.md
 PLAN.md

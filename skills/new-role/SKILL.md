@@ -35,7 +35,7 @@ A role is an instruction for a specialist agent, a single file `team/roles/<role
 ## Role skeleton
 
 Mandatory sections (for executor and reviewing roles; the Tech Lead is built differently - they are a coordinator, not an executor, and instead of `<task>`, `<workflow>`, `<output_format>` they have `<responsibilities>`, `<delegation>`, the startup procedure and the contract procedure; the samples have deviations - the Reviewer has no `<task>` (what to check - in `<role>` and `<workflow>`), the Architect has no `<workflow>` (the task and the order - in `<task>` and `<rules>`)):
-- `<role>` - who it is, what it does, what it fundamentally does NOT do, whether it is read-only. The communication language. 2-5 lines.
+- `<role>` - who it is, what it does, what it fundamentally does NOT do, whether it is read-only. The communication language. 2-5 lines. For a role that writes or checks code - also a line: the code is not built or checked by the specification's "The idea", only the rows of the tables go to the code (`team/functional-spec-template.md`, rule 2).
 - `<task>` - what the role is assigned in terms of the result; what the assignment consists of.
 - `<workflow>` - the order of work, step by step.
 - `<antipatterns>` - what not to do (typical mistakes of this particular role).
@@ -123,6 +123,7 @@ Up to 100 words.
 For a reviewing role - its own format (e.g. severity HIGH/MEDIUM/LOW + a final table), plus `## Verdict` with a rule (e.g. PASS = no HIGH) and `## Summary`. For a role that checks an executor's work (like the Checker), if the consistency area is not assigned to another role, an inconsistency (a divergence from what already exists) is a separate finding type, with both places indicated; it affects the verdict the same way as a breakage.
 For a role that does the work (like the Developer) - instead of a verdict, `Status: DONE / PARTIAL / BLOCKED` and a table "'Done when' line - met - how verified".
 For an executor (like the Developer, the Architect) - also the sections "Where it was done and why" and "End-to-end chain run": the executor chooses the place of work and the chains themselves, and the Tech Lead sees why they are such.
+For a role that writes code (like the Developer) - also the sections "Elements", "New phrases" and "The root, not on top" (`team/roles/developer.md`, `<output_format>`): the reviewing role sees which elements the work went through, each new piece of code and the edit's reliance on problem places.
 For the researcher - the outcome at the top (covered / not found, sources), the full material - in files, no verdict.
 For any role - the section "Read from the list": which documents of its role from the list the agent read before work (`team/workflow.md`, "Rules").
 </output_format>
