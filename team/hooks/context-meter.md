@@ -43,4 +43,4 @@ The window and the boundary of the active zone are the constants `WINDOW` and `A
 - The volume is by the last request to the model: the result of the current tool is not yet counted in it. The split of the growth by actions is an estimate: the growth is divided in proportion to the size of what came in between the requests.
 - The main session gets the line only on a user message: inside a long turn its volume is not updated. On the first message of a new session there is no line - there have been no requests to the model yet.
 - The hook takes the agent's session file from its input or looks for it next to the session file of the main chat; not found - no line. The tail of the session file is read - the last 8 MB.
-- Which agent request has already been shown, the hook marks in the system's temporary folder: per request to the model - one line, even if the request called several tools.
+- Which agent request has already been shown, the hook marks in the user's folder `~/.claude/context-meter`, not in the system's shared temporary folder that all users of the machine write to: per request to the model - one line, even if the request called several tools.

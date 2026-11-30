@@ -14,7 +14,7 @@ const ACTIVE_LIMIT = 400000;
 const TAIL_BYTES = 8 * 1024 * 1024;
 const TOP_ITEMS = 3;
 const MIN_ITEM = 1000;
-const STATE_DIR = path.join(os.tmpdir(), "claude-context-meter");
+const STATE_DIR = path.join(os.homedir(), ".claude", "context-meter");
 
 const k = n => n >= 1000000 ? (n / 1000000).toFixed(2).replace(/\.?0+$/, "") + "M" : Math.round(n / 1000) + "k";
 const EXPLAIN = "Context window " + k(WINDOW) + ". Up to " + k(ACTIVE_LIMIT) + " - the active work zone: full reasoning quality. After " + k(ACTIVE_LIMIT) +
@@ -157,7 +157,7 @@ let raw = ""; process.stdin.on("data", d => raw += d).on("end", () => {
       text = line(last.ctx, last.ctx - calls[calls.length - 2].ctx, items, "last step");
     }
     if (!state.explained) text = EXPLAIN + "\n" + text;
-    try { fs.mkdirSync(STATE_DIR, { recursive: true }); fs.writeFileSync(stateFile, JSON.stringify({ lastCall: last.id, explained: true })); } catch {}
+    try { fs.mkdirSync(STATE_DIR, { recursive: true, mode: 0o700 }); const tmp = stateFile + "." + process.pid + ".tmp"; fs.writeFileSync(tmp, JSON.stringify({ lastCall: last.id, explained: true }), { mode: 0o600, flag: "wx" }); fs.renameSync(tmp, stateFile); } catch {}
     out(event, text);
   }
 });'
