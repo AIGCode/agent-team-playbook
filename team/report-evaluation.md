@@ -42,6 +42,18 @@
 - Values filled in "plausibly" without a "needs verification" mark - designing from memory
 - Paper architecture - pretty, but does not break down into tasks for the Developer
 
+## Beard Hunter
+
+| Verdict | Action |
+|---|---|
+| PASS | Continue: Checker |
+| NEEDS_REVIEW | On each "undecided" decide yourself: keep the warning visible, return it to the Developer or ask the user |
+| FAIL | A repair task for the Developer on the "beard" rows; after the repair - only the repair diff goes to the Hunter |
+
+**What to check in the details:**
+- Does each "beard" have the rule and the place named, and a repeat - the second place and the change supported by a rule, the specification or a data agreement? No - this is an opinion, it does not go to repair.
+- "Questions for the Tech Lead" do not affect the verdict: this is what was noticed beyond the work.
+
 ## Checker
 
 | Verdict | Action |

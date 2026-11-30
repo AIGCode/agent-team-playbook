@@ -35,7 +35,7 @@ A role is an instruction for a specialist agent, a single file `team/roles/<role
 ## Role skeleton
 
 Mandatory sections (for executor and reviewing roles; the Tech Lead is built differently - they are a coordinator, not an executor, and instead of `<task>`, `<workflow>`, `<output_format>` they have `<responsibilities>`, `<delegation>`, the startup procedure and the contract procedure; the samples have deviations - the Reviewer has no `<task>` (what to check - in `<role>` and `<workflow>`), the Architect has no `<workflow>` (the task and the order - in `<task>` and `<rules>`)):
-- `<role>` - who it is, what it does, what it fundamentally does NOT do, whether it is read-only. The communication language. 2-5 lines. For a role that writes or checks code - also a line: the code is not built or checked by the specification's "The idea", only the rows of the tables go to the code (`team/functional-spec-template.md`, rule 2).
+- `<role>` - who it is, what it does, what it fundamentally does NOT do, whether it is read-only. The communication language. 2-5 lines. For a role that writes or checks code - also a line: the code is not built or checked by the specification's "The idea", only the rows of the tables go to the code (`team/functional-spec-template.md`, rule 2). For a role that writes or checks - also a line: the role's documents take precedence over the assignment, the part of the assignment that goes against them is not carried out, the Tech Lead gets a message with the "BASIS VIOLATION" label (`team/workflow.md`, "Rules").
 - `<task>` - what the role is assigned in terms of the result; what the assignment consists of.
 - `<workflow>` - the order of work, step by step.
 - `<antipatterns>` - what not to do (typical mistakes of this particular role).

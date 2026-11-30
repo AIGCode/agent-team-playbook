@@ -13,6 +13,7 @@ User -> Tech Lead: request
   -> Tech Lead: contract half for agents -> the user chooses to start the work
   -> Tech Lead: task -> the user chooses to launch the agent
   -> Developer: code
+  -> Beard Hunter: verdict on the linter's warnings (if there are any)
   -> Checker: regressions and consistency   (Developer <-> Checker loop until clean)
   -> Reviewer: scope review (for large changes)
   -> Tester: test preparation (before deploy)
@@ -31,6 +32,7 @@ The roles in `team/roles/` are a working sample for PHP on shared hosting. The p
 - **Tech Lead** (writer) - coordinator; in a mission, the only one who talks to the user (this is a recommendation: when needed, the user works with any role directly, without the Tech Lead), draws up the contract, hands out tasks, evaluates reports.
 - **Developer** (writer) - implements code per the task; finds where to work themselves and explains it in the report.
 - **Architect** (writer) - designs the architecture and maintains its document; does not touch production code.
+- **Beard Hunter** (writes only marks) - reviews the linter's warnings before the Checker: "not a beard" with a mark at the spot, "beard" with proof, or "undecided" for the Tech Lead; does not fix code.
 - **Checker** (reader) - after the Developer (and after an architecture edit by the Architect), looks for regressions, drift from patterns, and inconsistencies (consistency): the new does not diverge from what already exists.
 - **Reviewer** (reader) - final review: security and structure.
 - **Tester** (reader) - plans and runs tests after deploy; on production, does only checks without consequences themselves and does not run in parallel with others.
@@ -50,6 +52,7 @@ Load-bearing elements are what keep the project from falling apart. The larger i
 - **Security** - rules of secure code.
 - **Code rules** - what parts the code is assembled from, how a part grows and what is not allowed in it; each new piece of code the Developer records in the new phrases table, so as not to repeat one that already exists. The blank form and the example - `team/code-rules-template.md`, `team/code-rules-example.md`.
 - **Specification** - what the application does in each case, in tables; the code is built by its rows, and you approve the behavior, not the structure. The template - `team/functional-spec-template.md`.
+- **Linter** - a machine checks the code against the project's rules: by itself after every code edit and before a commit, code with a gross violation does not get into a commit. Functional specifications are checked by the specification linter - by a command after they are edited. Agents do not edit the linter until you yourself open editing with the day key. Next to it is the code map - an inventory of the application by which an agent finds ready code before writing new code. Instructions on how to set them up for the project - `team/tools/`: `linter.md`, `spec-linter.md`, `linter-guard.md`, `code-map.md`.
 
 ## Gates
 
@@ -75,4 +78,4 @@ When a gate can be skipped is decided by the Tech Lead using the conditions in `
 
 The rules are loaded into the Tech Lead at the start of the session, and by the middle of the context they forget them. If you see them forgetting - have them re-read their role (`team/roles/techlead.md`) and ask them to say what they are doing and where they went wrong. They must work through their own mistakes.
 
-In a complex project (a large contract, missions spanning several chats, the chat starts unstably after compact) the Tech Lead will propose an onboarding (`team/onboarding-template.md`): instead of compact - a fresh chat that enters the project in stages and waits for you after each one. The start costs more, but every chat begins the same way. You change the onboarding's items; the Tech Lead maintains "Where we are now" and the handoff in the session log.
+In a complex project (a large contract, missions spanning several chats, the chat starts unstably after compact) the Tech Lead will propose an onboarding (`team/onboarding-template.md`): instead of compact - a fresh chat that enters the project in stages and waits for you after each one. The start costs more, but every chat begins the same way. You change the onboarding's items; the Tech Lead maintains "Where we are now". A new chat enters a mission by the mission state file (`team/state-template.md`): what is needed for the next step and a closed reading list. The Tech Lead closes the session themselves, no commands from you are needed; the mistakes and lessons of past chats are not passed into a new chat.

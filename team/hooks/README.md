@@ -2,7 +2,7 @@
 
 [Claude Code] A hook is a command that Claude Code runs on its own on a session event: before or after a tool call, when an answer stops, at the start of a session. A hook can add text to the context of the Tech Lead or an agent (a reminder) or forbid a call (a gate). A rule in a role rests on discipline and is forgotten by the middle of a long session, while a hook fires every time.
 
-This file is about how hooks are organized in the framework. Each hook is a separate file in this folder: what it does, what error it catches, what it costs, who should install it, how to install it. The hook scripts are in `scripts/`, the skills with the texts that the hook passes to the Tech Lead are in `skills/`. Read by the Tech Lead: decides which hooks to propose to the user and installs them after the user agrees.
+This file is about how hooks are organized in the framework. Each hook is a separate file in this folder: what it does, what error it catches, what it costs, who should install it, how to install it. The hook scripts are in `scripts/`, the skills with texts for the Tech Lead are in `skills/`: the text is passed by the hook, or the Tech Lead reads it itself, like the state file check skill when closing the session. Read by the Tech Lead: decides which hooks to propose to the user and installs them after the user agrees.
 
 ## The main thing
 
@@ -35,3 +35,7 @@ Installation in Claude Code - `team/SETTINGS_CLAUDE_CODE.md`, "Hooks".
 | `team/hooks/initiative.md` | The "My initiative" block at the end of the Tech Lead's answer (`team/roles/techlead.md`) |
 | `team/hooks/role-docs-read.md` | Reading the documents of one's role from the list before work (`team/workflow.md`, "Rules"): the agent does not start work until it has read them |
 | `team/hooks/role-docs-list.md` | A complete list of role documents (`team/role-docs-template.md`): an agent launch stops until a new team document is recorded in the list |
+| `team/hooks/session-state.md` | A new Tech Lead chat's entry into the mission by the state file (`team/state-template.md`): after the state file is written, the hook stays silent while the file follows the template; at the start after context compaction - a command to read the state file and its list; the check skill when closing the session - the "State" menu with an estimate of the entry |
+| `team/hooks/context-meter.md` | The boundary of the context's active zone: a line with the context volume and the zone - to the Tech Lead on every user message, to an agent on every step |
+
+The linter lock against edits by agents, the linter run after each code edit and the run before a commit are hooks too, but the framework has no ready scripts for them: the paths, the language and the linter command are different in each project. The instruction - `team/tools/linter-guard.md`; the Tech Lead proposes them the same way - with the benefit and the cost - and installs them after the user agrees ("When to propose").

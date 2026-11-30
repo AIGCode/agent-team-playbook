@@ -8,8 +8,8 @@ In Cursor a role agent is a subagent: the main agent (the Tech Lead) launches it
 
 - Cursor with subagent support (version 2.4 and newer; `/multitask` - from 3.2).
 - The Tech Lead is the main Agent chat. A separate flag in the settings, like `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS` in Claude Code, is not needed.
-- The framework's hook scripts (`team/hooks/`) are written for Claude Code; Cursor has its own hooks in a different format. The rules these hooks hold are followed by hand in Cursor, per `team/roles/techlead.md`: the user's choice after a task is written and after the contract half for agents - as a question in the chat, the check and the edit of the task and of the contract half by the user's choice - per the texts of `team/hooks/skills/` (section 2); the "My initiative" block at the end of the Tech Lead's answer; the documents of its role from the list the subagent reads by itself per its role, the Tech Lead checks the reading by the report ("Read from the list", section 6) and itself records a new team document in the list (`team/workflow.md`, "Rules").
-- The new-chat onboarding (`team/onboarding-template.md`) is a document and works in Cursor as is too. Turning off auto-compact in it is a Claude Code setting; Cursor has its own context compression, and the Tech Lead holds the rule "entered the reserve - handoff to the log and a new chat per the onboarding" on their own.
+- The framework's hook scripts (`team/hooks/`) are written for Claude Code; Cursor has its own hooks in a different format. The rules these hooks hold are followed by hand in Cursor, per `team/roles/techlead.md`: the user's choice after a task is written and after the contract half for agents - as a question in the chat, the check and the edit of the task and of the contract half by the user's choice - per the texts of `team/hooks/skills/` (section 2); the "My initiative" block at the end of the Tech Lead's answer; the documents of its role from the list the subagent reads by itself per its role, the Tech Lead checks the reading by the report ("Read from the list", section 6) and itself records a new team document in the list (`team/workflow.md`, "Rules"); there are no state file and context meter hooks either - the Tech Lead checks the mission state file against the template themselves (`team/state-template.md`), and takes the subagent's context volume from its answer (section 5).
+- The new-chat onboarding (`team/onboarding-template.md`) is a document and works in Cursor as is too. Turning off auto-compact in it is a Claude Code setting; Cursor has its own context compression, and the Tech Lead holds the rule "entered the reserve - close the session and start a fresh chat per the onboarding" (`team/state-template.md`, "Closing the session") on their own.
 - Cursor picks up `AGENTS.md` in the project root on its own. Cursor also loads skills from `~/.claude/skills/` (compatibility), there is no need to move them.
 
 ## 1. Create the team
@@ -80,7 +80,7 @@ The user can also launch a role themselves, with a command in the chat: `/<role>
 
 From the launch result, save the agent ID: by it the subagent can be continued (section 2.1). Keeping the ID in the chat is unreliable: once the context is lost, it can no longer be found. The Tech Lead records it in the mission file `team/missions/<NNN>_<name>/agents.md`, not in the contract: the contract has no place for state.
 
-One writer at a time (Developer, Architect). Read-only roles (Checker, Reviewer, Tester, Researcher) can be launched in parallel if their scopes do not overlap: several subagents in one Tech Lead message start simultaneously. Exception - the Tester in RUN mode: it makes requests to the live site, so while it is working, do not launch other subagents.
+One writer at a time (Developer, Architect); the Beard Hunter writes only "reviewed" marks into the code and goes in its own step. Read-only roles (Checker, Reviewer, Tester, Researcher) can be launched in parallel if their scopes do not overlap: several subagents in one Tech Lead message start simultaneously. Exception - the Tester in RUN mode: it makes requests to the live site, so while it is working, do not launch other subagents.
 
 Do not use `/multitask` for a mission. It splits the task into parts by itself and hands them out to subagents, while in a mission the tasks are handed out by the Tech Lead per the contract: otherwise "one writer at a time" is broken and it is lost who did which part.
 
@@ -105,7 +105,7 @@ The Tech Lead is the main chat's model, chosen in the Cursor model switcher. The
 | Role | How it is set |
 |------|--------------|
 | Tech Lead | Main chat (model switcher) |
-| Developer, Architect, Checker, Reviewer, Tester, Researcher | Do not specify `model` either in Task or in the wrapper |
+| Developer, Architect, Beard Hunter, Checker, Reviewer, Tester, Researcher | Do not specify `model` either in Task or in the wrapper |
 
 Without `model` a subagent gets `inherit` by default, that is, the Tech Lead's model. If the main chat has a named model and the plan forbids it for subagents, the launch fails. In the run on Free, both `inherit` and omitting `model` gave `Named models unavailable. Free plans can only use Auto`: the main chat's model is inherited, and on Free only Auto is available to subagents. There is only one solution - the user changes the main chat's model or the plan. Do not write a workaround ID into this file.
 
@@ -132,7 +132,7 @@ Your task is team/missions/<NNN>_<name>/tasks/<role>.md. As your first action, r
 
 [What from the role applies in this mission, if the role was not written for this project]
 
-Begin work. Write the report to team/missions/<NNN>_<name>/reports/<role>.md. In your reply, return the report's outcome + Summary + the path to the report.
+Begin work. Write the report to team/missions/<NNN>_<name>/reports/<role>.md. In your reply, return the report's outcome + Summary + the path to the report + the volume of your context at hand-in (if you do not see it - "not measured").
 ```
 
 **Long form** - `generalPurpose` (there is no wrapper or Task rejected the role name). A link to both the role and the task:
@@ -142,7 +142,7 @@ Your role is team/roles/<role>.md, your task is team/missions/<NNN>_<name>/tasks
 
 [What from the role applies in this mission, if the role was not written for this project]
 
-Begin work. Write the report to team/missions/<NNN>_<name>/reports/<role>.md. In your reply, return the report's outcome + Summary + the path to the report.
+Begin work. Write the report to team/missions/<NNN>_<name>/reports/<role>.md. In your reply, return the report's outcome + Summary + the path to the report + the volume of your context at hand-in (if you do not see it - "not measured").
 ```
 
 `SendMessage` and the `team-lead` recipient are not needed in Cursor: the subagent's reply returns to the main chat on its own.

@@ -13,6 +13,7 @@ Nutzer -> Tech Lead: Anfrage
   -> Tech Lead: Hälfte des Vertrags für die Agenten -> der Nutzer wählt den Beginn der Arbeit
   -> Tech Lead: Aufgabe -> der Nutzer wählt den Start des Agenten
   -> Developer: Code
+  -> Bartjäger: Urteil zu den Warnungen des Linters (falls es welche gibt)
   -> Checker: Regressionen und Konsistenz   (Schleife Developer <-> Checker, bis alles sauber ist)
   -> Reviewer: Scope-Review (bei großen Änderungen)
   -> Tester: Testvorbereitung (vor dem Deploy)
@@ -31,6 +32,7 @@ Die Rollen in `team/roles/` sind ein funktionierendes Muster für PHP auf Shared
 - **Tech Lead** (schreibend) - Koordinator; in einer Mission der Einzige, der mit dem Nutzer spricht (das ist eine Empfehlung: Bei Bedarf arbeitet der Nutzer direkt mit jeder Rolle, ohne den Tech Lead), erstellt den Vertrag, verteilt Aufgaben, bewertet Berichte.
 - **Developer** (schreibend) - setzt Code gemäß der Aufgabe um; wo er es umsetzt, findet er selbst heraus und erklärt es im Bericht.
 - **Architect** (schreibend) - entwirft die Architektur und pflegt ihr Dokument; fasst Produktionscode nicht an.
+- **Bartjäger** (trägt nur Markierungen ein) - geht die Warnungen des Linters vor dem Checker durch: „kein Bart“ mit einer Markierung an der Stelle, „Bart“ mit Beweis oder „nicht entschieden“ für den Tech Lead; repariert keinen Code.
 - **Checker** (lesend) - sucht nach dem Developer (und nach einer Architekturänderung durch den Architect) nach Regressionen, Abweichungen von Patterns und Unstimmigkeiten (Konsistenz): Das Neue weicht nicht von dem ab, was bereits existiert.
 - **Reviewer** (lesend) - abschließendes Review: Sicherheit und Struktur.
 - **Tester** (lesend) - plant und führt Tests nach dem Deploy durch; auf der Produktion macht er selbst nur Prüfungen ohne Folgen und läuft nicht parallel zu anderen.
@@ -50,6 +52,7 @@ Tragende Elemente sind das, was das Projekt vor dem Zerfall bewahrt. Je größer
 - **Sicherheit** - Regeln für sicheren Code.
 - **Code-Regeln** - aus welchen Teilen der Code zusammengesetzt wird, wie ein Teil wächst und was darin nicht erlaubt ist; jedes neue Stück Code trägt der Developer in die Tabelle der neuen Phrasen ein, um kein bereits vorhandenes zu wiederholen. Blankoformular und Beispiel - `team/code-rules-template.md`, `team/code-rules-example.md`.
 - **Spezifikation** - was die Anwendung in jedem Fall tut, in Tabellen; der Code wird nach ihren Zeilen gebaut, und Sie geben das Verhalten frei, nicht den Aufbau. Vorlage - `team/functional-spec-template.md`.
+- **Linter** - eine Maschine prüft den Code nach den Regeln des Projekts: von selbst nach jeder Code-Änderung und vor einem Commit, Code mit einem groben Verstoß kommt nicht in einen Commit. Funktionale Spezifikationen prüft der Linter der Spezifikationen - per Befehl nach ihrer Änderung. Agenten ändern den Linter nicht, bis Sie selbst die Bearbeitung mit dem Tagesschlüssel öffnen. Daneben liegt die Code-Karte - ein Verzeichnis der Anwendung, nach dem ein Agent fertigen Code findet, bevor er neuen schreibt. Anleitungen, wie man sie für das Projekt anlegt, - `team/tools/`: `linter.md`, `spec-linter.md`, `linter-guard.md`, `code-map.md`.
 
 ## Gates
 
@@ -75,4 +78,4 @@ Wann ein Gate übersprungen werden kann, entscheidet der Tech Lead anhand der Be
 
 Die Regeln werden zu Beginn der Session in den Tech Lead geladen, und bis zur Mitte des Kontexts vergisst er sie. Wenn Sie sehen, dass er sie vergisst - lassen Sie ihn seine Rolle erneut lesen (`team/roles/techlead.md`) und bitten Sie ihn zu sagen, was er gerade tut und wo er einen Fehler gemacht hat. Er muss seine Fehler selbst aufarbeiten.
 
-In einem komplexen Projekt (ein großer Vertrag, Missionen über mehrere Chats, nach compact startet der Chat instabil) schlägt der Tech Lead ein Onboarding vor (`team/onboarding-template.md`): statt compact - ein frischer Chat, der in Etappen in das Projekt einsteigt und nach jeder auf Sie wartet. Der Start kostet mehr, dafür beginnt jeder Chat gleich. Die Punkte des Onboardings ändern Sie, „Where we are now“ und die Übergabe im Session-Log führt der Tech Lead.
+In einem komplexen Projekt (ein großer Vertrag, Missionen über mehrere Chats, nach compact startet der Chat instabil) schlägt der Tech Lead ein Onboarding vor (`team/onboarding-template.md`): statt compact - ein frischer Chat, der in Etappen in das Projekt einsteigt und nach jeder auf Sie wartet. Der Start kostet mehr, dafür beginnt jeder Chat gleich. Die Punkte des Onboardings ändern Sie, „Where we are now“ führt der Tech Lead. In eine Mission steigt ein neuer Chat über die Datei des Missionszustands ein (`team/state-template.md`): was für den nächsten Schritt nötig ist, und eine geschlossene Leseliste. Die Session schließt der Tech Lead selbst, Befehle von Ihnen sind nicht nötig; Fehler und Lehren früherer Chats werden nicht in den neuen Chat übergeben.

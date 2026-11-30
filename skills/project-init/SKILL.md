@@ -192,9 +192,9 @@ Plans scale as a family. A simple project - everything in one `PLAN.md` (stages,
 Create: from day one.
 
 #### session-logs/
-A log of work between AI sessions. Critically important for restoring context after a compact, degradation, or a new session. Without this file a new agent starts from scratch.
+The history of sessions by day: what the user decided and what was done.
 
-The difference from the team: a mission's state lives in its folder (`team/missions/<NNN>_<name>/` - contract, tasks, reports); `session-logs/` - the course of work by day, including outside missions.
+The difference from the team: a mission's state lives in its folder (`team/missions/<NNN>_<name>/` - contract, tasks, reports, the state file `STATE.md`); `session-logs/` - the course of work by day, including outside missions.
 
 **Structure:**
 ```
@@ -206,39 +206,31 @@ session-logs/
 **Rules:**
 - Each day - a separate file: `SESSION_YYYY-MM-DD.md`
 - If there are several parts in one day (a break, a compact, a task switch) - append to the same file (a new section "Part 2", "Part 3")
-- The entry is made at the end of the session (before finishing/compact)
+- The entry is made at the end of the session (before finishing/compact); in a mission - after its state file has been rewritten (`team/state-template.md`, "Closing the session")
+- The log is history only: the user's decisions and what was done, including commits, changes on the server, what was installed on the machine - as a fact. The next step, open questions and what is still in effect or not finished are recorded in one place: in a mission - in its state file, outside a mission - in `PLAN.md` (the current status)
 - Keep a few current files in the folder (for example, the last 3 - pick the limit for the project). Move old ones to `archive/`. Logs are NOT deleted.
 
 **Entry format:**
 ```markdown
-# Session YYYY-MM-DD
+# Session YYYY-MM-DD (<the mission and which of its sessions this is - if a mission is in progress>)
+
+## User's decisions
+- "<their words>" - <what it refers to>
 
 ## What was done
-- Item 1
-- Item 2
-
-## Where we stopped
-Current state, the last action.
-
-## What's next
-Next steps, priorities.
-
-## Open questions
-Unresolved questions, awaited answers.
+- <the result in one line> - `<file, commit>`
 ```
-
-In a project with an onboarding (`team/onboarding-template.md`), each part of the log has two more sections - "Tech Lead's mistakes and lessons" and "Handoff to the next Tech Lead": the onboarding tells a new chat how to enter, the handoff - where to continue from. The format - in the onboarding template.
 
 **Procedure for starting a new session (insert into each project's AGENTS.md).** This is the start of any session in the project. If the chat is assigned a role (for example, Tech Lead), after this procedure it goes through its role's startup procedure:
 1. Read AGENTS.md - the project's rules and context
-2. Read the latest session log (the file with the most recent date). If the context is incomplete - read the previous log too.
-3. Read the project context (CONTEXT.md, PLAN.md) if the log says so
-4. Report briefly: "Read. Last session: [date]. We stopped at: [what]."
+2. Find where we stopped: if a mission is in progress - in its state file (`team/missions/<NNN>_<name>/STATE.md`), outside a mission - in `PLAN.md` (the current status). The session log is not read at the start: it is history, it is needed when you need to find out why something was decided.
+3. Read the project context (CONTEXT.md) if it is needed for the next step
+4. Report briefly: "Read. We stopped at: [what]."
 5. Ask: "Do we continue from here or is there another task?"
 
 If the project has an onboarding (`ONBOARDING.md`, template `team/onboarding-template.md`), the procedure above stays in AGENTS.md: chats without a role and with another role start by it. Under it - one line for the Tech Lead; its text and why a line rather than a replacement - in the onboarding template ("How to set it up", step 2).
 
-**The log's goal:** a new session, after a context reset, should restore the full picture and continue the work in 1-2 minutes. If, after reading the log, the agent asks questions that have already been resolved - the log is written poorly.
+**The log's goal:** it shows what was decided and why, and what was done. If, after reading the log, the agent asks questions that have already been resolved - the log is written poorly.
 
 Create: from the first session.
 
@@ -300,10 +292,11 @@ team/
   contract-template.md, task-templates.md, question-template.md, deploy-template.md, report-evaluation.md
   architecture-canon.md - the architecture canon: how to write and edit the architecture
   security-template.md, security-example.md - a template and a PHP example for the project's SECURITY.md
-  code-rules-template.md, code-rules-example.md - the blank form and the example of the project's code writing rules
+  code-rules-template.md, code-rules-*.md, code-rules-example.md - the blank form (entry and parts) and the example of the project's code writing rules
   functional-spec-template.md - the template of the application's functional specification
   contract-example.md - a filled-in example of a contract per contract-template.md
   onboarding-template.md - onboarding a new chat in stages instead of compact
+  state-template.md - the template of the mission state file and closing the session
   role-docs-template.md - the blank form of the role documents list
   ROLE_DOCS.md     - the role documents list: what the agent of each role reads in full before work; set up in every project from the blank form
   hooks/           - Claude Code hooks: instructions, scripts (scripts/) and menu texts (skills/); installed in the project with the user's consent

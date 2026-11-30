@@ -18,7 +18,7 @@ The Tech Lead reads the role file (`team/roles/<role>.md`), formulates the task 
 
 ```
 Agent:
-  name: "developer-N" | "architect-N" | "checker-N" | "reviewer-N" | "tester-N" | "researcher-N"
+  name: "developer-N" | "architect-N" | "beard-hunter-N" | "checker-N" | "reviewer-N" | "tester-N" | "researcher-N"
   subagent_type: "general-purpose"
   prompt: [per section 5 - links to the role and the task]
 ```
@@ -35,7 +35,7 @@ From the launch result you MUST save the full `agentId` of the form `name@sessio
 
 `subagent_type` for a long-lived role is `general-purpose`: the agent reads the role from `team/roles/<role>.md` via the link in the prompt (section 5). The `Explore` and `Plan` types are one-shot and cannot be resumed.
 
-One writer agent (Developer, Architect) at a time. Read-only agents (Checker, Reviewer, Tester, Researcher) run in parallel if their scopes do not overlap. Exception - the Tester in RUN mode: it makes requests to the live site, so while it is working, do not launch other agents.
+One writer agent (Developer, Architect) at a time; the Beard Hunter writes only "reviewed" marks into the code and goes in its own step (`team/workflow.md`, "Chain"). Read-only agents (Checker, Reviewer, Tester, Researcher) run in parallel if their scopes do not overlap. Exception - the Tester in RUN mode: it makes requests to the live site, so while it is working, do not launch other agents.
 
 ## 2.1. Continuing work with an agent (without losing context)
 
@@ -48,7 +48,7 @@ SendMessage: to="<agent name>", summary="...", message="..."
 Sending resumes the agent from its transcript, with all of its prior work - the files read and the tool results.
 
 What to observe:
-- Launch a role ONCE, then only via `SendMessage`.
+- Launch a role ONCE, then only via `SendMessage`. Exception - an agent handed in its work beyond the boundary of the active zone: the next work of the same role is done by a fresh agent (section 6).
 - Do not reuse names. On a collision the name goes to the new agent, and the first one becomes unreachable by name - only the saved `agentId` remains.
 - Do not send `shutdown` to an agent before the mission is closed: it is irreversible, unlike idling.
 - An agent's plain text does NOT reach the Tech Lead. In the launch prompt (section 5), state explicitly for each agent: report via `SendMessage` (to: "team-lead"). Without this the agent replies into the void, and the lead only sees an idle notice.
@@ -78,7 +78,7 @@ Your role is team/roles/<role>.md, your task is team/missions/<NNN>_<name>/tasks
 
 [What from the role applies in this mission, if the role was not written for this project]
 
-Begin work. Write the report to team/missions/<NNN>_<name>/reports/<role>.md. When done, send the Tech Lead via SendMessage (to: "team-lead") the report's outcome + Summary + the path to the report - plain text does not reach the Tech Lead.
+Begin work. Write the report to team/missions/<NNN>_<name>/reports/<role>.md. When done, send the Tech Lead via SendMessage (to: "team-lead") the report's outcome + Summary + the path to the report + the volume of your context at hand-in (if a context meter is installed - its last line; no meter - "not measured") - plain text does not reach the Tech Lead.
 ```
 
 ## 6. Get the result
@@ -86,6 +86,8 @@ Begin work. Write the report to team/missions/<NNN>_<name>/reports/<role>.md. Wh
 The teammate finishes the work and sends the outcome as a message via `SendMessage` (the line about this is in the prompt template, section 5; without it the Tech Lead only sees an idle notice, see section 2.1). The full report is in the file `team/missions/<NNN>_<name>/reports/<role>.md`.
 
 The Tech Lead reads only the report's outcome (Verdict, for the Developer - Status and the "Done when" table, for the Researcher - the outcome at the top) + Summary + Action Items. The details - selectively, by the address from the issues. Without the reading hook - also "Read from the list": the role's documents from the list have been read (`team/roles/techlead.md`).
+
+The Tech Lead sees an agent's context volume only from its final message: the context meter shows it to the agent itself ([Claude Code] hook `team/hooks/context-meter.md`). An agent handed in its work beyond the boundary of the active zone - the next work of the same role is done by a fresh agent (section 2.1), not by it. Why: beyond this boundary the agent reasons weaker and makes mistakes more often, and from the outside this is not visible.
 
 ## 7. Close the team
 

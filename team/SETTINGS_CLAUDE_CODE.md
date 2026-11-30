@@ -132,6 +132,94 @@ Copy from `team/hooks/scripts/` into `<project>/.claude/hooks/` the scripts `rol
 }
 ```
 
+### `session-state.md`
+
+Copy from `team/hooks/scripts/` into `<project>/.claude/hooks/` the scripts `session_state_after_write.sh`, `session_state_after_compact.sh` and their shared part `session_state.js`. Copy the skill folder `team/hooks/skills/state-check/` into `<project>/.claude/skills/`. Add to `<project>/.claude/settings.json` - the SessionStart entry without `matcher`, the script itself stays silent on any start except compaction:
+
+```json
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          { "type": "command", "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/session_state_after_write.sh\"" }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          { "type": "command", "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/session_state_after_compact.sh\"" }
+        ]
+      }
+    ]
+  }
+}
+```
+
+### `context-meter.md`
+
+Copy from `team/hooks/scripts/` into `<project>/.claude/hooks/` the script `context_meter.sh`. Add to `<project>/.claude/settings.json` - entries without `matcher`, one script for three events:
+
+```json
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          { "type": "command", "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/context_meter.sh\"" }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          { "type": "command", "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/context_meter.sh\"" }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [
+          { "type": "command", "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/context_meter.sh\"" }
+        ]
+      }
+    ]
+  }
+}
+```
+
+### The linter lock and its runs (`team/tools/linter-guard.md`)
+
+There are no ready scripts for them in `team/hooks/scripts/`: the scripts of the lock, of the run after an edit and of reassembling the code map (`team/tools/code-map.md`, "Reassembly") are written by the project per the instruction and put into `<project>/.claude/hooks/` - this replaces step 1 of "How to install". The script names below are illustrative. Add to `<project>/.claude/settings.json`:
+
+```json
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit|NotebookEdit|Bash|PowerShell",
+        "hooks": [
+          { "type": "command", "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/linter_lock.sh\"" }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit|NotebookEdit",
+        "hooks": [
+          { "type": "command", "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/linter_on_edit.sh\"" },
+          { "type": "command", "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/code_map_on_edit.sh\"" }
+        ]
+      }
+    ]
+  }
+}
+```
+
+The run before a commit is a git hook, it is not in `settings.json`: a copy of the common launcher is put into the git hooks folder (`team/tools/linter-guard.md`, "The run before a commit", "Installation").
+
 ## Auto-compact
 
 It is set up in the project, like the hooks - in `<project>/.claude/settings.json`:

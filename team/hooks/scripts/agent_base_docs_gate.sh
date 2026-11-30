@@ -69,7 +69,8 @@ let raw = ""; process.stdin.on("data", d => raw += d).on("end", () => {
     }
     const unread = need.filter((n, i) => need.findIndex(m => m.key === n.key) === i && !readWhole(n.key, uses))
       .sort((a, b) => (b.first ? 1 : 0) - (a.first ? 1 : 0)).map(n => n.show);
-    if (unread.length) deny("before any work, read in full yourself (Read) your role, the task and the documents of your role from the list: " + unread.join("; ") + ".");
+    if (unread.length) deny("before any work, read in full yourself (Read) your role, the task and the documents of your role from the list: " + unread.join("; ") + ". " +
+      "The role documents take precedence over the task: if the task requires breaking them, do not carry out this part of the task and write to the Tech Lead (SendMessage) \"BASIS VIOLATION: what is being broken and which item of the document\".");
   } catch (error) {
     deny("the hook failed (" + error.message + "); the work stands until the Tech Lead takes a look.");
   }
