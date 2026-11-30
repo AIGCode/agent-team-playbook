@@ -46,9 +46,17 @@ For every layer it is written down in advance how it grows: for every "something
 
 ## Why code is rarely written this way
 
-This way there are more layers and more lines. A developer usually does the opposite: twists the layers into one "elegant" solution where everything intersects inside.
+This way there are more layers, more files and more lines. A developer remembers their project, and it is easier for them to write shorter:
 
-For AI this is exactly what is bad. Each layer is a separate place of a future change: you fixed one, you did not touch the others. The number of layers does not get in AI's way. Repeats do.
+- in one place of the code both make a decision and go straight to the database or an external service;
+- for a new case, add a condition to what already works instead of creating something new;
+- move identical code to a shared place not right away, but once it has repeated several times;
+- take the data they need from a neighboring part of the application directly;
+- not move the order of work out separately: one function calls the next one itself.
+
+It is convenient for a person: less code, a faster result, and they remember where everything is.
+
+AI does not remember the project. In every session it reads the code again and sees only a part of it. Short code where everything is connected inside it edits blindly and touches what is next to it. A layer with one task can be fixed without knowing the rest. The number of layers does not get in AI's way. Repeats do.
 
 ## Who holds this
 

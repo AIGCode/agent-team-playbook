@@ -46,9 +46,17 @@ Für jede Schicht ist im Voraus festgehalten, wie sie wächst: Auf jedes „Neue
 
 ## Warum so selten so geschrieben wird
 
-So entstehen mehr Schichten und mehr Zeilen. Ein Entwickler macht es meist umgekehrt: Er dreht die Schichten zu einer „eleganten“ Lösung zusammen, in der sich innen alles überschneidet.
+So entstehen mehr Schichten, mehr Dateien und mehr Zeilen. Ein Entwickler kennt sein Projekt, und für ihn ist es einfacher, kürzer zu schreiben:
 
-Für KI ist genau das schlecht. Jede Schicht ist ein eigener Ort einer künftigen Änderung: eine korrigiert, die anderen nicht berührt. Die Zahl der Schichten stört die KI nicht. Wiederholungen stören.
+- an einer Stelle im Code sowohl eine Entscheidung treffen als auch gleich in die Datenbank oder zu einem externen Dienst gehen;
+- für einen neuen Fall eine Bedingung in das einbauen, was schon funktioniert, statt etwas Neues anzulegen;
+- gleichen Code nicht sofort an eine gemeinsame Stelle auslagern, sondern erst, wenn er sich mehrmals wiederholt hat;
+- die benötigten Daten direkt aus einem benachbarten Teil der Anwendung nehmen;
+- die Reihenfolge der Arbeit nicht gesondert auslagern: Eine Funktion ruft die nächste selbst auf.
+
+Für einen Menschen ist das bequem: weniger Code, schnelleres Ergebnis, und wo was liegt, weiß er.
+
+Die KI kennt das Projekt nicht. In jeder Session liest sie den Code neu und sieht nur einen Teil davon. Kurzen Code, in dem innen alles zusammenhängt, ändert sie blind und trifft dabei Benachbartes. Eine Schicht mit einer einzigen Aufgabe lässt sich dagegen korrigieren, ohne den Rest zu kennen. Die Zahl der Schichten stört die KI nicht. Wiederholungen stören.
 
 ## Wer das hält
 
